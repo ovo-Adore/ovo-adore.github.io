@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-canvas-width="880" data-canvas-height="1800" style="width:880px;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #080808; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  :root { --ink:#ececec; --dim:#929292; --faint:#565656; --cyan:#9fd6dd; --line:rgba(255,255,255,.15); }
+  .grain { position:fixed; inset:0; z-index:20; pointer-events:none; opacity:.055;
+    background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px); }
+  main[data-canvas-root] { width:880px; max-width:100%; margin:0 auto; padding:28px 34px 70px; overflow:hidden; }
+
+  /* 顶栏 */
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.18em; color:var(--dim); }
+  .topbar .cross { color:var(--cyan); font-size:17px; }
+
+  /* 首屏 */
+  .hero { position:relative; min-height:490px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .avatar-wrap { position:relative; width:164px; height:164px; margin-bottom:26px; }
+  .avatar-wrap .ring { position:absolute; inset:-11px; border:1px dashed rgba(255,255,255,.28); border-radius:50%; animation:spin 28s linear infinite; }
+  .avatar-wrap img { width:164px; height:164px; border-radius:50%; object-fit:cover; border:1px solid rgba(255,255,255,.25); filter:grayscale(1) contrast(1.06); }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .sig { font-family:"Noto Serif SC",serif; font-size:31px; letter-spacing:.08em; }
+  .bio { margin-top:14px; color:var(--dim); font-size:14px; letter-spacing:.08em; }
+  .hero .float-word { position:absolute; }
+
+  /* 音乐 */
+  .music { width:76%; margin:0 auto 80px; padding:12px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); }
+  .nc-player { display:block; width:100%; height:86px; border:0; }
+
+  /* 统一淡入 + 方向位移 */
+  .reveal { opacity:0; transform:translate(var(--fx,0px),var(--fy,42px)) rotate(var(--r,0deg)) scale(.965);
+    transition:opacity 1s ease,transform 1.15s cubic-bezier(.2,.7,.2,1); transition-delay:var(--delay,0s); }
+  .reveal.in { opacity:1; transform:translate(0,0) rotate(var(--r,0deg)) scale(1); }
+
+  /* 创意拼贴：图片与文字各自占位，不做图注配对 */
+  .board { display:grid; grid-template-columns:repeat(12,1fr); column-gap:22px; align-items:start; }
+  .piece { display:block; width:100%; }
+  .piece img { display:block; width:100%; height:auto; filter:grayscale(1) contrast(1.05); }
+  .float-word { font-family:"Noto Serif SC",serif; color:var(--ink); line-height:1.65; letter-spacing:.07em; font-size:19px; }
+  .float-word.mono { font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.13em; color:var(--dim); }
+  .float-word.cyan { color:var(--cyan); }
+  .float-word.big { font-size:26px; }
+  .float-word.small { font-size:14px; }
+
+  .w01 { grid-column:1/10; margin:30px 0 74px; }
+  .p01 { grid-column:1/11; --r:-1.6deg; --fx:-60px; margin-bottom:34px; }
+  .w02 { grid-column:9/13; margin:36px 0 70px; text-align:right; }
+  .p02 { grid-column:2/6; --r:3.2deg; --fy:70px; margin-top:20px; }
+  .w03 { grid-column:7/12; margin:100px 0 50px; text-align:right; }
+  .p03 { grid-column:7/13; --r:-3deg; --fx:70px; margin-top:8px; }
+  .w04 { grid-column:1/8; margin:88px 0 58px; }
+  .p04 { grid-column:1/6; --r:2.5deg; --fx:-50px; }
+  .w05 { grid-column:7/13; margin:90px 0 30px; text-align:right; }
+  .p05 { grid-column:6/12; --r:-2deg; --fy:65px; margin-top:20px; }
+  .w06 { grid-column:2/10; margin:86px 0 52px; text-align:center; }
+  .p06 { grid-column:1/8; --r:1.2deg; --fx:-70px; }
+  .w07 { grid-column:9/13; margin:58px 0 20px; text-align:right; }
+  .p07 { grid-column:8/13; --r:3.6deg; --fx:60px; margin-top:30px; }
+  .w08 { grid-column:1/5; margin:70px 0 26px; }
+  .p08 { grid-column:2/7; --r:-3.4deg; --fy:70px; margin-top:12px; }
+  .w09 { grid-column:8/13; margin:100px 0 30px; text-align:right; }
+  .p09 { grid-column:7/12; --r:2deg; --fx:55px; margin-top:18px; }
+  .w10 { grid-column:1/9; margin:84px 0 58px; }
+  .p10 { grid-column:1/11; --r:-1.4deg; --fy:65px; }
+  .w11 { grid-column:9/13; margin:52px 0 70px; text-align:right; }
+  .p11 { grid-column:2/7; --r:3deg; --fx:-55px; margin-top:10px; }
+  .w12 { grid-column:8/13; margin:86px 0 34px; text-align:right; }
+  .p12 { grid-column:7/13; --r:-2.6deg; --fx:60px; }
+
+  /* 仅猫拼图保留手账设计 */
+  .scrap { background:#111; padding:10px 10px 34px; border:1px solid rgba(255,255,255,.18); border-radius:8px; }
+  .scrap img { border-radius:3px; }
+  .scrap .tape { position:absolute; top:-10px; left:50%; width:70px; height:19px; transform:translateX(-50%) rotate(-3deg);
+    background:rgba(255,255,255,.13); border-left:1px dashed rgba(255,255,255,.18); border-right:1px dashed rgba(255,255,255,.18); }
+  .p08 { position:relative; }
+
+  /* 两个抠图分隔 */
+  .divider { position:relative; display:flex; align-items:center; justify-content:center; margin:120px 0 100px; min-height:220px; }
+  .divider::before,.divider::after { content:""; position:absolute; top:50%; width:24%; height:1px; background:var(--line); }
+  .divider::before { left:0; } .divider::after { right:0; }
+  .divider.death img { width:88%; height:auto; }
+  .divider.lily { margin:130px 0 30px; min-height:300px; }
+  .divider.lily img { height:310px; width:auto; }
+
+  /* 结尾散落文字与红色中心字 */
+  .closing { display:block; position:relative; height:820px; margin-top:20px; }
+  .closing .float-word { position:absolute; margin:0; z-index:2; }
+  .closing .ni-wrap { position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+  .closing .ni { font-family:"Noto Serif SC",serif; font-size:240px; font-weight:300; line-height:1; color:#b8323c;
+    text-shadow:0 0 42px rgba(184,50,60,.14); }
+
+  footer { height:30px; }
+
+  @media (max-width:640px) {
+    main[data-canvas-root] { padding:20px 18px 50px; }
+    .hero { min-height:450px; }
+    .music { width:100%; margin-bottom:56px; }
+    .board { column-gap:12px; }
+    .float-word { font-size:16px; }
+    .float-word.big { font-size:21px; }
+    .float-word.mono { font-size:11px; }
+    .w01,.w04,.w06,.w10 { grid-column:1/12; }
+    .p01,.p10 { grid-column:1/13; }
+    .p02,.p04,.p08,.p11 { grid-column:1/8; }
+    .p03,.p05,.p07,.p09,.p12 { grid-column:6/13; }
+    .w02,.w03,.w05,.w07,.w09,.w11,.w12 { grid-column:6/13; }
+    .divider { margin:80px 0 70px; }
+    .divider.death img { width:100%; }
+    .divider.lily img { height:260px; }
+    .closing { height:700px; }
+    .closing .ni { font-size:160px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main data-canvas-root>
+
+  <nav class="topbar">
+    <span>NOT FOUND</span>
+    <span class="cross">✞</span>
+  </nav>
+
+  <section class="hero">
+    <div class="avatar-wrap reveal" style="--fy:24px">
+      <span class="ring" aria-hidden="true"></span>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SiatbEsQAoh3vjxFprKcP9TenFf" alt="avatar">
+    </div>
+    <div class="sig reveal" style="--delay:.15s">✦𝒪𝓃𝓁𝓎.</div>
+    <p class="bio reveal" style="--delay:.28s">你想知道什么...？</p>
+  </section>
+
+  <section class="music reveal">
+    <iframe class="nc-player" frameborder="0" border="0" marginwidth="0" marginheight="0"
+      src="https://music.163.com/outchain/player?type=2&id=3347968211&auto=0&height=66"
+      allow="autoplay" title="Broken 4 What - AeR313"></iframe>
+  </section>
+
+  <section class="board">
+    <div class="float-word big w01 reveal" style="--fx:-45px">关心自我拯救，把我们推向未来</div>
+    <figure class="piece p01 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VuBqbz06Wou3z9xM3gQcjLtFnmh" alt=""></figure>
+    <div class="float-word cyan w02 reveal" style="--fx:35px">今夜我陪你化成灰</div>
+    <figure class="piece p02 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O2hVboIF2os97dxwfGrcXP3jnrd" alt=""></figure>
+    <div class="float-word w03 reveal" style="--fx:40px">妳在哭吗，抱歉</div>
+    <figure class="piece p03 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lr1ybs5ONonCh5xeOjtcHPjEn4g" alt=""></figure>
+    <div class="float-word big cyan w04 reveal" style="--fx:-45px">宽门和阔路引向沉沦</div>
+    <figure class="piece p04 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XZ1zbCfyHoNFfQxvyKUcXPvjnco" alt=""></figure>
+    <div class="float-word w05 reveal" style="--fx:40px">我的心略大于整个宇宙</div>
+    <figure class="piece p05 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y0OEbOQVhoGvwixcnUNc1YBonk9" alt=""></figure>
+    <div class="float-word w06 reveal" style="--fy:-35px">也许明天，也许永远</div>
+    <figure class="piece p06 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qj5vbeH5WoJe0rxmaOecAkEYnYd" alt=""></figure>
+    <div class="float-word mono cyan w07 reveal" style="--fx:35px">☁︎҉</div>
+    <figure class="piece p07 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A3xabnlAdoA7wQxCySBc5s0hnue" alt=""></figure>
+    <div class="float-word mono w08 reveal" style="--fx:-30px">№</div>
+    <figure class="piece scrap p08 reveal"><span class="tape" aria-hidden="true"></span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KfWTbyx8noEaUCxsInVcppSznhc" alt=""></figure>
+    <div class="float-word mono cyan w09 reveal" style="--fx:35px">Pertenezco a ti</div>
+    <figure class="piece p09 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IPwKb6Jb5oNGdQxh6Yzc5PKmngf" alt=""></figure>
+    <div class="float-word big w10 reveal" style="--fx:-45px">人生而自由却无往不在枷锁之中</div>
+    <figure class="piece p10 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AXuNb7Vm2oF0iZxpW7zcON9dnYg" alt=""></figure>
+    <div class="float-word mono w11 reveal" style="--fx:30px">哎呀...</div>
+    <figure class="piece p11 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ELVpb9uZFo9snRxShcdclIADnsc" alt=""></figure>
+    <div class="float-word cyan w12 reveal" style="--fx:40px">别来无恙</div>
+    <figure class="piece p12 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TPyub628coS98NxXovvcPqvUnJc" alt=""></figure>
+  </section>
+
+  <div class="divider death reveal" style="--fy:55px">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D3OpbJa9FoQLPZxZXzkcU1hzngd" alt="">
+  </div>
+
+  <section class="board closing">
+    <div class="float-word mono cyan reveal" style="top:5%;left:2%;--fx:-35px">forever...</div>
+    <div class="float-word mono reveal" style="top:20%;right:15%;--fx:30px;--fy:-20px">owo</div>
+    <div class="float-word big reveal" style="top:34%;right:1%;--fx:45px">ꪶꪮꪜꫀ</div>
+    <div class="float-word reveal" style="top:51%;left:2%;--fy:45px">·˚.⟡·𝓦𝓲𝓷𝓬𝓪𝓯𝓮·₊˚</div>
+    <div class="float-word small reveal" style="top:66%;left:14%;--fx:-25px">氯雷他定</div>
+    <div class="float-word mono cyan reveal" style="top:78%;right:2%;--fx:35px">𝒻ℴ𝓊𝓇-𝓁ℯ𝒶𝒻 𝒸𝓁ℴ𝓋ℯ𝓇</div>
+    <div class="float-word reveal" style="top:91%;left:31%;--fy:45px">I love Cats. -Meow Meow</div>
+    <div class="ni-wrap reveal" style="--fy:30px;--delay:.12s"><span class="ni">妳</span></div>
+  </section>
+
+  <div class="divider lily reveal" style="--fy:60px">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNoHbHeIMotpgKxTUd7ckChJnbc" alt="">
+  </div>
+
+  <footer></footer>
+</main>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
