@@ -382,7 +382,7 @@
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("in");
-        if (entry.target.dataset.script) {
+        if (entry.target.hasAttribute('data-script')) {
           setTimeout(() => entry.target.classList.add("words-in"), 180);
         }
         io.unobserve(entry.target);
