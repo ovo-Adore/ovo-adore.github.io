@@ -158,11 +158,13 @@
   .vogue-cut { position:absolute; z-index:2; left:-1%; top:646px; width:33%; height:620px; object-fit:fill; opacity:.68; pointer-events:none; filter:grayscale(1) contrast(1.05); }
 
   /* 结尾散落文字与红色中心字 */
-  .closing { display:block; position:relative; height:820px; margin-top:20px; }
+  .closing { display:block; position:relative; height:960px; margin-top:20px; }
   .closing .float-word { position:absolute; margin:0; z-index:2; }
   .closing .ni-wrap { position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; pointer-events:none; }
   .closing .ni { font-family:"Noto Serif SC",serif; font-size:240px; font-weight:300; line-height:1; color:#b8323c;
     text-shadow:0 0 42px rgba(184,50,60,.14); }
+  .closing .quote { font-size:13px; color:var(--dim); line-height:1.7; max-width:62%; }
+  .closing .quote .en { display:block; font-family:"Cormorant Garamond",serif; font-size:12px; opacity:.75; }
 
   footer { position:relative; height:260px; }
 
@@ -212,7 +214,11 @@
     .divider { margin:80px 0 70px; }
     .divider.death img { width:100%; }
     .divider.lily img { height:260px; }
-    .closing { height:700px; }
+    .closing { height:800px; }
+    .closing .quote { font-size:11px; max-width:86%; line-height:1.6; }
+    .closing .q-gaia { top:80% !important; right:4% !important; }
+    .closing .q-bilingual { top:84% !important; left:6% !important; }
+    .closing .q-cats { top:94% !important; left:20% !important; }
     .closing .ni { font-size:160px; }
   }
 </style>
@@ -311,7 +317,15 @@
     <div class="float-word reveal" style="top:51%;left:2%;--fy:45px">·˚.⟡·𝓦𝓲𝓷𝓬𝓪𝓯𝓮·₊˚</div>
     <div class="float-word small reveal" style="top:66%;left:14%;--fx:-25px">氯雷他定</div>
     <div class="float-word mono cyan reveal" style="top:78%;right:2%;--fx:35px">𝒻ℴ𝓊𝓇-𝓁ℯ𝒶𝒻 𝒸𝓁ℴ𝓋ℯ𝓇</div>
-    <div class="float-word reveal" style="top:91%;left:31%;--fy:45px">I love Cats. -Meow Meow</div>
+    <div class="float-word small dim reveal" style="top:12%;left:28%;--fx:-20px">此曲献给理想主义者</div>
+    <div class="float-word small dim reveal" style="top:24%;left:8%;--fx:-25px">永远永远</div>
+    <div class="float-word small reveal" style="top:43%;left:3%;--fy:30px">可是恨的人没死成，爱的人没可能</div>
+    <div class="float-word small reveal" style="top:56%;right:4%;--fx:25px">他们曾经爱我，又忘了我</div>
+    <div class="float-word small dim reveal" style="top:63%;left:38%;--fy:20px">爱，唉....</div>
+    <div class="float-word quote reveal" style="top:72%;left:6%;--fx:-20px">我知道这个世界我无所容身，只是你凭什么审判我的灵魂</div>
+    <div class="float-word mono quote q-gaia reveal" style="top:82%;right:7%;--fx:25px">𝑈𝑏𝑖 𝑡𝑢 𝐺𝑎𝑖𝑢𝑠, 𝑒𝑔𝑜 𝐺𝑎𝑖𝑎</div>
+    <div class="float-word quote q-bilingual reveal" style="top:85%;left:10%;--fy:25px">In the struggle between yourself and the world second the world.<span class="en">在你与世界的斗争中，世界是第二位的。</span></div>
+    <div class="float-word q-cats reveal" style="top:92%;left:31%;--fy:45px">I love Cats. -Meow Meow</div>
     <div class="ni-wrap reveal" style="--fy:30px;--delay:.12s"><span class="ni">妳</span></div>
   </section>
 
