@@ -166,7 +166,7 @@
   .vogue-cut { position:absolute; z-index:2; left:-1%; top:646px; width:33%; height:620px; object-fit:fill; opacity:.68; pointer-events:none; filter:grayscale(1) contrast(1.05); }
 
   /* 结尾散落文字与红色中心字 */
-  .closing { display:block; position:relative; height:960px; margin-top:20px; }
+  .closing { display:block; position:relative; height:960px; margin-top:20px; overflow:hidden; }
   .closing .float-word { position:absolute; margin:0; z-index:2; }
   .closing .ni-wrap { position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; pointer-events:none; }
   .closing .ni { font-family:"Noto Serif SC",serif; font-size:240px; font-weight:300; line-height:1; color:#b8323c;
@@ -182,11 +182,12 @@
   .ecg-path { fill:none; stroke:#b8323c; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.86; stroke-dasharray:100; stroke-dashoffset:100; filter:drop-shadow(0 0 6px rgba(184,50,60,.28)); animation:ecg-scan 2.8s ease-in-out infinite; }
   .ecg-peak { fill:#b8323c; opacity:.2; transform-box:fill-box; transform-origin:center; animation:peak-flash 2.8s ease-in-out infinite; }
   .ecg-peak.second { animation-delay:1.35s; }
-  .love-float { position:absolute; z-index:1; pointer-events:none; font-family:"Noto Serif SC",serif; font-size:120px; font-weight:300; white-space:nowrap; color:#b8323c; opacity:0; text-shadow:0 0 28px rgba(184,50,60,.18); animation:love-rise var(--dur) ease-out var(--delay) infinite; }
+  .love-float { position:absolute; z-index:1; pointer-events:none; font-family:"Noto Serif SC","Cormorant Garamond",serif; font-size:60px; font-weight:300; white-space:nowrap; color:#b8323c; opacity:0; text-shadow:0 0 24px rgba(184,50,60,.18); animation:love-rise var(--dur) ease-out var(--delay) infinite; }
+  .love-float.hate-float { color:#8c454c; text-shadow:0 0 20px rgba(140,69,76,.16); }
   @keyframes vital-breathe { 0%,100% { opacity:.52; } 12% { opacity:.92; } 24% { opacity:.62; } }
   @keyframes ecg-scan { 0% { stroke-dashoffset:100; opacity:.24; } 16% { opacity:.86; } 58% { stroke-dashoffset:0; opacity:.86; } 78% { opacity:.34; } 100% { stroke-dashoffset:-100; opacity:.24; } }
   @keyframes peak-flash { 0%,55%,100% { opacity:.18; transform:scale(.72); } 18%,28% { opacity:1; transform:scale(1.35); } }
-  @keyframes love-rise { 0%,52% { opacity:0; transform:translateY(24px) scale(.92); color:#b8323c; } 64% { opacity:.95; } 82% { color:#d97a82; opacity:.45; } 100% { opacity:0; transform:translateY(-46px) scale(1.04); color:rgba(184,50,60,.12); } }
+  @keyframes love-rise { 0%,52% { opacity:0; transform:translate(var(--dx,0px),var(--dy,20px)) scale(.92); color:var(--c,#b8323c); } 64% { opacity:.92; } 82% { color:var(--fade,#d97a82); opacity:.42; } 100% { opacity:0; transform:translate(calc(var(--dx,0px) * -1),calc(var(--dy,-24px) * -1)) scale(1.04); color:rgba(184,50,60,.1); } }
 
   footer { position:relative; height:260px; }
 
@@ -246,7 +247,7 @@
     .vital-stage { min-height:460px; margin:10px 0 30px; }
     .vital { width:88%; gap:44px; }
     .vital-clock { font-size:44px; padding:18px 26px; border-radius:24px; }
-    .love-float { font-size:80px; }
+    .love-float { font-size:40px; }
     .closing .ni { font-size:160px; }
   }
 </style>
@@ -525,16 +526,41 @@
 
   const loveStage = document.querySelector('.vital-stage');
   if (loveStage) {
-    for (let i = 0; i < 30; i += 1) {
+    const phrases = [
+      { text: '我爱你', kind: 'love' },
+      { text: 'I love you', kind: 'love' },
+      { text: 'Te odio', kind: 'hate' },
+      { text: 'Je te hais', kind: 'hate' },
+      { text: 'Ich hasse dich', kind: 'hate' },
+      { text: 'Я тебя ненавижу', kind: 'hate' },
+      { text: 'Ti odio', kind: 'hate' },
+      { text: 'Eu te odeio', kind: 'hate' },
+      { text: 'Ik haat je', kind: 'hate' },
+      { text: 'Jag hatar dig', kind: 'hate' },
+      { text: 'Nienawidzę cię', kind: 'hate' },
+      { text: 'Σε μισώ', kind: 'hate' },
+      { text: 'Senden nefret ediyorum', kind: 'hate' },
+      { text: 'أكرهك', kind: 'hate' },
+      { text: 'मैं तुमसे नफरत करता हूँ', kind: 'hate' },
+      { text: 'あなたが憎い', kind: 'hate' },
+      { text: '널 미워해', kind: 'hate' },
+      { text: 'ฉันเกลียดคุณ', kind: 'hate' },
+      { text: 'Tôi ghét bạn', kind: 'hate' },
+      { text: 'Aku benci kamu', kind: 'hate' }
+    ];
+
+    phrases.forEach((phrase, i) => {
       const love = document.createElement('span');
-      love.className = 'love-float';
-      love.textContent = '我爱你';
-      love.style.left = `${4 + Math.random() * 86}%`;
-      love.style.top = `${4 + Math.random() * 38}%`;
+      love.className = `love-float${phrase.kind === 'hate' ? ' hate-float' : ''}`;
+      love.textContent = phrase.text;
+      love.style.left = `${2 + Math.random() * 92}%`;
+      love.style.top = `${2 + Math.random() * 90}%`;
+      love.style.setProperty('--dx', `${-28 + Math.random() * 56}px`);
+      love.style.setProperty('--dy', `${16 + Math.random() * 20}px`);
       love.style.setProperty('--dur', '8s');
-      love.style.setProperty('--delay', `${i * 0.27}s`);
+      love.style.setProperty('--delay', `${i * 0.4}s`);
       loveStage.appendChild(love);
-    }
+    });
   }
 </script>
 
