@@ -45,8 +45,8 @@
   .reveal.in { opacity:1; transform:translate(0,0) rotate(var(--r,0deg)) scale(1); }
 
   /* 创意拼贴：图片与文字各自占位，不做图注配对 */
-  .board { display:grid; grid-template-columns:repeat(12,1fr); column-gap:22px; align-items:start; }
-  .piece { display:block; width:100%; }
+  .board { position:relative; display:grid; grid-template-columns:repeat(12,1fr); column-gap:22px; align-items:start; }
+  .piece { position:relative; z-index:1; display:block; width:100%; }
   .piece img { display:block; width:100%; height:auto; filter:grayscale(1) contrast(1.05); }
   .float-word { font-family:"Noto Serif SC",serif; color:var(--ink); line-height:1.65; letter-spacing:.07em; font-size:19px; }
   .float-word.mono { font-family:"JetBrains Mono",monospace; font-size:17px; letter-spacing:.13em; color:var(--dim); }
@@ -104,6 +104,12 @@
   .n01 { grid-column:7/12; margin-top:-118px; margin-left:auto; width:78%; --r:2.8deg; }
   .n02 { grid-column:5/10; margin-top:-126px; width:72%; --r:-3.3deg; }
   .n03 { grid-column:7/12; margin-top:-104px; margin-left:auto; width:80%; --r:1.8deg; }
+  .n04 { grid-column:7/11; margin-top:-96px; width:56%; --r:-1.5deg; }
+
+  .thread-svg { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:visible; }
+  .thread-svg .thread-group { animation:threadSway 3.4s ease-in-out infinite; }
+  .thread-svg path { fill:none; stroke:rgba(184,50,60,.38); stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round; }
+  @keyframes threadSway { 0%,100% { transform:translate(0,0); } 50% { transform:translate(1.2px,-1px); } }
 
   /* 花体诗句留白区 */
   .poem-row { display:grid; grid-template-columns:1fr; gap:24px; align-items:center; margin:40px 0 120px; }
@@ -141,6 +147,7 @@
     .n01 { grid-column:6/13; margin-top:-236px; width:86%; }
     .n02 { grid-column:6/13; margin-top:-214px; width:82%; }
     .n03 { grid-column:6/13; margin-top:-188px; width:84%; }
+    .n04 { grid-column:6/13; margin-top:-120px; width:70%; }
     .poem { font-size:25px; line-height:1.9; }
     .w01,.w04,.w06,.w10 { grid-column:1/12; }
     .p01,.p10 { grid-column:1/13; }
@@ -185,6 +192,7 @@
   </section>
 
   <section class="board">
+    <svg class="thread-svg" aria-hidden="true"><g class="thread-group"><path class="thread-path" d=""/></g></svg>
     <div class="float-word big w01 reveal" style="--fx:-45px">关心自我拯救，把我们推向未来</div>
     <figure class="piece p01 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VuBqbz06Wou3z9xM3gQcjLtFnmh" alt=""></figure>
     <div class="float-word cyan w02 reveal" style="--fx:35px">今夜我陪你化成灰</div>
@@ -200,6 +208,7 @@
     <div class="float-word w06 reveal" style="--fy:-35px">也许明天，也许永远</div>
     <figure class="piece p06 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qj5vbeH5WoJe0rxmaOecAkEYnYd" alt=""></figure>
     <img class="symbol-img w07 reveal" style="--fx:35px" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VpOObjP7kotxIWxCgM7cIUzmndb" alt="☁︎҉">
+    <figure class="new-pick n04 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DRLab82V8oZUkIx10ZbcMM0bnZb" alt=""></figure>
     <figure class="piece p07 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A3xabnlAdoA7wQxCySBc5s0hnue" alt=""></figure>
     <img class="symbol-img w08 reveal" style="--fx:-30px" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W8YzbZyvnoP3iRxPDQAcmCDZn4d" alt="№">
     <figure class="piece scrap p08 reveal"><span class="tape" aria-hidden="true"></span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KfWTbyx8noEaUCxsInVcppSznhc" alt=""></figure>
@@ -399,6 +408,29 @@
     });
   }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  function drawThread() {
+    const board = document.querySelector('.board');
+    const svg = board && board.querySelector('.thread-svg');
+    const heart = board && board.querySelector('.p06');
+    const mid = board && board.querySelector('.n04');
+    const star = board && board.querySelector('.p07');
+    if (!board || !svg || !heart || !mid || !star) return;
+
+    const b = board.getBoundingClientRect();
+    const center = (el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 };
+    };
+    const [a, c, d] = [heart, mid, star].map(center);
+    svg.setAttribute('width', board.scrollWidth);
+    svg.setAttribute('height', board.scrollHeight);
+    svg.setAttribute('viewBox', `0 0 ${board.scrollWidth} ${board.scrollHeight}`);
+    svg.querySelector('.thread-path').setAttribute('d', `M ${a.x} ${a.y} L ${c.x} ${c.y} L ${d.x} ${d.y}`);
+  }
+  drawThread();
+  window.addEventListener('resize', drawThread);
+  setTimeout(drawThread, 300);
 </script>
 </body>
 </html>
