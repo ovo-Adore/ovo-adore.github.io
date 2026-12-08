@@ -431,9 +431,9 @@
     const loopX = mx - 96;
     const threadPath = `M ${a.x} ${a.y}
       C ${a.x - 88} ${a.y + 34}, ${loopX - 18} ${my - 68}, ${loopX} ${my}
-      C ${loopX + 18} ${my + 68}, ${c.x - 86} ${c.y - 30}, ${c.x} ${c.y}
-      C ${c.x + 72} ${c.y - 52}, ${d.x - 118} ${d.y - 68}, ${d.x - 30} ${d.y}
-      C ${d.x + 12} ${d.y}, ${d.x} ${d.y - 24}, ${d.x} ${d.y}`;
+      C ${loopX + 18} ${my + 68}, ${c.x - 82} ${c.y + 20}, ${c.x} ${c.y}
+      C ${c.x + 70} ${c.y + 55}, ${d.x - 120} ${d.y + 45}, ${d.x - 28} ${d.y}
+      C ${d.x + 10} ${d.y}, ${d.x} ${d.y - 22}, ${d.x} ${d.y}`;
     svg.querySelector('.thread-path').setAttribute('d', threadPath);
   }
   drawThread();
