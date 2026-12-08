@@ -10,12 +10,13 @@
   html, body { width:100%; min-height:100%; background:#111; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   body::before { content:""; position:fixed; inset:0; z-index:0; background:linear-gradient(rgba(8,8,10,.34),rgba(8,8,10,.52)), url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jsg2bxtD8offqKxXpjKcxidnnkd") center/cover no-repeat fixed; filter:grayscale(1) brightness(.72) contrast(1.04); }
   .glass { position:fixed; inset:0; z-index:1; background:rgba(8,8,10,.2); backdrop-filter:blur(4px) saturate(.78) brightness(.92); -webkit-backdrop-filter:blur(4px) saturate(.78) brightness(.92); pointer-events:none; }
+  .stage-bg { position:fixed; top:0; bottom:0; left:50%; transform:translateX(-50%); width:880px; max-width:100%; z-index:1; pointer-events:none; background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NaNfb3yRMoxCBIxNaVpcUjlLnqh") center top/100% auto no-repeat; }
   .rain-texture { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.27; mix-blend-mode:soft-light; background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbS3b4urOoZAW5xddkkcZ0HLn7e") center/cover no-repeat; filter:grayscale(1) contrast(1.08) blur(.4px); }
   #rain { position:fixed; inset:0; z-index:4; pointer-events:none; opacity:.86; }
   :root { --ink:#ececec; --dim:#929292; --faint:#565656; --cyan:#9fd6dd; --line:rgba(255,255,255,.15); }
   .grain { position:fixed; inset:0; z-index:20; pointer-events:none; opacity:.055;
     background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px); }
-  main[data-canvas-root] { position:relative; z-index:2; width:880px; max-width:100%; min-height:100vh; margin:0 auto; padding:28px 34px 70px; overflow:hidden; background:linear-gradient(rgba(8,8,8,.46),rgba(8,8,8,.58)), url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ShbGb0G8iovJAexMTaAc6tpMnUb") center top/cover no-repeat; background-color:#080808; backdrop-filter:blur(10px) saturate(.72); -webkit-backdrop-filter:blur(10px) saturate(.72); border-left:1px solid rgba(255,255,255,.1); border-right:1px solid rgba(255,255,255,.1); box-shadow:0 0 90px rgba(0,0,0,.55); }
+  main[data-canvas-root] { position:relative; z-index:2; width:880px; max-width:100%; min-height:100vh; margin:0 auto; padding:28px 34px 70px; overflow:hidden; background:rgba(8,8,8,.3); backdrop-filter:blur(10px) saturate(.72); -webkit-backdrop-filter:blur(10px) saturate(.72); border-left:1px solid rgba(255,255,255,.1); border-right:1px solid rgba(255,255,255,.1); box-shadow:0 0 90px rgba(0,0,0,.55); }
 
   /* 顶栏 */
   .topbar { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line);
@@ -129,6 +130,7 @@
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="glass" aria-hidden="true"></div>
+<div class="stage-bg" aria-hidden="true"></div>
 <div class="rain-texture" aria-hidden="true"></div>
 <canvas id="rain" aria-hidden="true"></canvas>
 <main data-canvas-root>
