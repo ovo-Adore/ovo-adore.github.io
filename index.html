@@ -81,6 +81,8 @@
   .p11 { grid-column:2/7; --r:3deg; --fx:-55px; margin-top:10px; }
   .w12 { grid-column:8/13; margin:86px 0 34px; text-align:right; }
   .p12 { grid-column:7/13; --r:-2.6deg; --fx:60px; }
+  .p13 { grid-column:1/6; --r:-2.2deg; margin-top:18px; width:116%; }
+  .p14 { grid-column:1/6; --r:1.8deg; margin-top:10px; width:116%; }
 
   /* 仅猫拼图保留手账设计 */
   .scrap { background:#111; padding:10px 10px 34px; border:1px solid rgba(255,255,255,.18); border-radius:8px; }
@@ -93,8 +95,9 @@
   .divider { position:relative; display:flex; align-items:center; justify-content:center; margin:120px 0 100px; min-height:220px; }
   .divider::before,.divider::after { content:""; position:absolute; top:50%; width:24%; height:1px; background:var(--line); }
   .divider::before { left:0; } .divider::after { right:0; }
-  .divider.death { grid-column:1/13; margin:70px 0 60px; min-height:220px; }
-  .divider.death img { width:88%; height:auto; }
+  .divider.death { grid-column:1/13; margin:70px 0 60px; min-height:640px; }
+  .divider.death .lock-fill { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; opacity:.16; filter:grayscale(1) contrast(1.05); z-index:0; }
+  .divider.death .death-main { position:relative; z-index:1; width:88%; height:auto; }
   .divider.lily { margin:130px 0 30px; min-height:300px; }
   .divider.lily img { height:310px; width:auto; }
 
@@ -182,6 +185,7 @@
     .flower-bottom { width:160px; bottom:8px; right:6px; }
     footer { height:190px; }
     .final-collage { margin:30px 0 20px; }
+    .divider.death { min-height:360px; }
     .vogue-cut { left:-4%; top:610px; width:44%; height:500px; opacity:.58; }
     .deco-moon { grid-column:1/12; width:100%; margin:-50px 0 -20px; }
     .deco-heart { grid-column:4/13; width:100%; margin:-80px 0 0; }
@@ -208,7 +212,7 @@
     .verse .script { font-size:22px; }
     .w01,.w04,.w06,.w10 { grid-column:1/12; }
     .p01,.p10 { grid-column:1/13; }
-    .p02,.p04,.p08,.p11 { grid-column:1/8; }
+    .p02,.p04,.p08,.p11,.p13,.p14 { grid-column:1/8; }
     .p03,.p05,.p07,.p09,.p12 { grid-column:6/13; }
     .w02,.w03,.w05,.w07,.w09,.w11,.w12 { grid-column:6/13; }
     .divider { margin:80px 0 70px; }
@@ -269,12 +273,14 @@
     <figure class="new-pick n01 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HQEGb1Jx6oG5mNx9mwVcAl1Bn9f" alt=""></figure>
     <div class="verse v05 reveal" style="--fx:30px"><span class="deco">𖤐</span>爱上一个人，就好像创了一种<span class="hl">信仰</span>，侍奉着一个随时会陨落的<span class="hl">神</span>。</div>
     <div class="float-word w03 reveal" style="--fx:40px">妳在哭吗，抱歉</div>
+    <figure class="piece p13 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X90LbYdxXoKnabxDtkhcijvenUg" alt="推文截图"></figure>
     <figure class="piece p03 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lr1ybs5ONonCh5xeOjtcHPjEn4g" alt=""></figure>
     <div class="float-word big cyan w04 reveal" style="--fx:-45px">宽门和阔路引向沉沦</div>
     <figure class="piece p04 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XZ1zbCfyHoNFfQxvyKUcXPvjnco" alt=""></figure>
     <figure class="new-pick n02 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z06lbT8lkoeS6KxWmC3cG7BXnDe" alt=""></figure>
     <div class="verse v04 reveal" style="--fx:-25px">今晚的宇宙具有<span class="hl">遗忘的浩淼</span>和<span class="hl">狂热的精确</span></div>
     <div class="float-word w05 reveal" style="--fx:40px">我的心略大于整个宇宙</div>
+    <figure class="piece p14 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VQF1bCkzmoLl7Jx2Cd3cagHInPb" alt="雨窗伞影"></figure>
     <figure class="piece p05 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y0OEbOQVhoGvwixcnUNc1YBonk9" alt=""></figure>
     <figure class="deco-cut deco-moon reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C2FUbDyntoQsLuxqOiJckpvYnEc" alt="月相弧线"></figure>
     <div class="float-word w06 reveal" style="--fy:-35px">也许明天，也许永远</div>
@@ -289,7 +295,8 @@
     <div class="verse v02 reveal" style="--fy:30px"><span class="deco">⛈</span><span class="hl">废墟之鸟</span>使自己摆脱死亡，它在阳光下的灰石中筑巢，它超越了所有悲哀，所有记忆，它深知<span class="hl">永恒</span>中没有明天。<span class="script">L'oiseau des ruines se délivre de la mort, Il fait son nid dans les pierres grises sous le soleil, Il dépasse toute tristesse, toute mémoire, Il sait qu'en l'éternité il n'y a pas de lendemain.</span></div>
     <figure class="deco-cut deco-heart reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MXm7bWEPyog188xlhPscV3iZnCe" alt="心形轨道"></figure>
     <div class="divider death reveal" style="--fy:55px">
-      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D3OpbJa9FoQLPZxZXzkcU1hzngd" alt="">
+      <img class="lock-fill" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DSWcb9u8GoxSm3xU94acOAkGnBQ" alt="">
+      <img class="death-main" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D3OpbJa9FoQLPZxZXzkcU1hzngd" alt="">
     </div>
     <div class="float-word mono cyan w09 reveal" style="--fx:35px">Pertenezco a ti</div>
     <div class="float-word en med x01 reveal" style="--fx:-30px">While we all sup sorrow with the poor<span class="new-line">我们在困顿中啜饮悲伤的苦酒</span></div>
