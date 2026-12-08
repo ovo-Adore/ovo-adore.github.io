@@ -106,6 +106,19 @@
   .n03 { grid-column:7/12; margin-top:-104px; margin-left:auto; width:80%; --r:1.8deg; }
   .n04 { grid-column:1/8; margin-top:-34px; width:76%; --r:-1.5deg; }
 
+  .float-word { position:relative; z-index:3; }
+  .float-word.en { font-family:"Cormorant Garamond", serif; letter-spacing:.04em; }
+  .float-word.med { font-size:18px; }
+  .float-word.dim { color:var(--dim); }
+  .new-line { display:block; margin-top:6px; color:var(--dim); font-size:14px; letter-spacing:.06em; }
+  .birds01 { position:relative; z-index:1; grid-column:1/7; margin-top:-70px; width:100%; --r:-2deg; }
+  .birds01 img { display:block; width:100%; height:auto; opacity:.9; filter:grayscale(1) contrast(1.05); }
+  .x01 { grid-column:1/6; margin:10px 0 34px; }
+  .x02 { grid-column:8/13; margin:24px 0 18px; text-align:right; }
+  .x03 { grid-column:8/13; margin:42px 0 24px; text-align:right; }
+  .x04 { grid-column:1/7; margin:34px 0 18px; }
+  .x05 { grid-column:1/8; margin:36px 0 24px; }
+
   /* 花体诗句留白区 */
   .poem-row { display:grid; grid-template-columns:1fr; gap:24px; align-items:center; margin:40px 0 120px; }
   .poem { font-family:"Great Vibes","Pinyon Script","Cormorant Garamond",serif; font-size:31px; line-height:2.05; letter-spacing:.04em; color:var(--ink); }
@@ -143,6 +156,9 @@
     .n02 { grid-column:6/13; margin-top:-214px; width:82%; }
     .n03 { grid-column:6/13; margin-top:-188px; width:84%; }
     .n04 { grid-column:1/8; margin-top:-30px; width:72%; }
+    .birds01 { grid-column:1/8; margin-top:-80px; width:88%; }
+    .x01,.x04,.x05 { grid-column:1/12; }
+    .x02,.x03 { grid-column:6/13; }
     .poem { font-size:25px; line-height:1.9; }
     .w01,.w04,.w06,.w10 { grid-column:1/12; }
     .p01,.p10 { grid-column:1/13; }
@@ -211,13 +227,19 @@
       <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D3OpbJa9FoQLPZxZXzkcU1hzngd" alt="">
     </div>
     <div class="float-word mono cyan w09 reveal" style="--fx:35px">Pertenezco a ti</div>
+    <div class="float-word en med x01 reveal" style="--fx:-30px">While we all sup sorrow with the poor<span class="new-line">我们在困顿中啜饮悲伤的苦酒</span></div>
+    <figure class="birds01 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IO1ZbYqY3o3ZLexuqPqcdo8anlg" alt="飞鸟群"></figure>
     <figure class="piece p09 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IPwKb6Jb5oNGdQxh6Yzc5PKmngf" alt=""></figure>
+    <div class="float-word small cyan x02 reveal" style="--fx:35px">Unworthy of your light, your god your touch<span class="new-line">你的光芒 神祇与爱抚都被浪费</span></div>
     <div class="float-word big w10 reveal" style="--fx:-45px">人生而自由却无往不在枷锁之中</div>
     <figure class="piece p10 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AXuNb7Vm2oF0iZxpW7zcON9dnYg" alt=""></figure>
+    <div class="float-word mono med dim x03 reveal" style="--fx:30px">We cry for those who burned beneath the flame While we all sup sorrow with the poor</div>
     <div class="float-word mono w11 reveal" style="--fx:30px">哎呀...</div>
     <figure class="piece p11 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ELVpb9uZFo9snRxShcdclIADnsc" alt=""></figure>
+    <div class="float-word big x04 reveal" style="--fx:-30px">We cry for those who burned beneath the flame<span class="new-line">我们为那些被焚烧成灰的可怜之人哭泣</span></div>
     <div class="float-word cyan w12 reveal" style="--fx:40px">别来无恙</div>
     <figure class="piece p12 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TPyub628coS98NxXovvcPqvUnJc" alt=""></figure>
+    <div class="float-word small dim x05 reveal" style="--fy:30px">我一口吞下苦涩的命运，抬头看天生命一贫如洗，死亡却如此丰盈</div>
   </section>
 
   <section class="board closing">
