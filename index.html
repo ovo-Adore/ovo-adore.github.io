@@ -10,7 +10,7 @@
   html, body { width:100%; min-height:100%; background:#111; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   body::before { content:""; position:fixed; inset:0; z-index:0; background:linear-gradient(rgba(8,8,10,.34),rgba(8,8,10,.52)), url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jsg2bxtD8offqKxXpjKcxidnnkd") center/cover no-repeat fixed; filter:grayscale(1) brightness(.72) contrast(1.04); }
   .glass { position:fixed; inset:0; z-index:1; background:rgba(8,8,10,.16); backdrop-filter:blur(3px) saturate(.82) brightness(.94); -webkit-backdrop-filter:blur(3px) saturate(.82) brightness(.94); pointer-events:none; }
-  #rain { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.58; }
+  #rain { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.78; }
   :root { --ink:#ececec; --dim:#929292; --faint:#565656; --cyan:#9fd6dd; --line:rgba(255,255,255,.15); }
   .grain { position:fixed; inset:0; z-index:20; pointer-events:none; opacity:.055;
     background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px); }
@@ -208,16 +208,17 @@
     return {
       x: Math.random() * rain.width,
       y: randomStart ? Math.random() * rain.height : -30,
-      len: 14 + Math.random() * 24,
-      speed: .22 + Math.random() * .34,
-      drift: -.05 + Math.random() * .1,
-      alpha: .05 + Math.random() * .12,
-      width: .6 + Math.random() * .7
+      len: 20 + Math.random() * 30,
+      speed: .32 + Math.random() * .45,
+      drift: -.06 + Math.random() * .12,
+      alpha: .12 + Math.random() * .18,
+      width: .8 + Math.random() * .9,
+      bead: Math.random() < .24
     };
   }
   function initRain() {
     resizeRain();
-    const count = Math.min(36, Math.floor(window.innerWidth / 34));
+    const count = Math.min(72, Math.floor(window.innerWidth / 18));
     drops = Array.from({ length: count }, () => makeDrop(true));
   }
   function tickRain() {
@@ -227,14 +228,20 @@
       d.x += d.drift;
       if (d.y > rain.height + 30) Object.assign(d, makeDrop(false));
       const gradient = rctx.createLinearGradient(d.x, d.y, d.x, d.y + d.len);
-      gradient.addColorStop(0, 'rgba(220,235,235,0)');
-      gradient.addColorStop(1, `rgba(220,235,235,${d.alpha})`);
+      gradient.addColorStop(0, `rgba(226,240,242,${d.alpha * .35})`);
+      gradient.addColorStop(1, `rgba(226,240,242,${d.alpha})`);
       rctx.strokeStyle = gradient;
       rctx.lineWidth = d.width;
       rctx.beginPath();
       rctx.moveTo(d.x, d.y);
-      rctx.lineTo(d.x + d.drift * 12, d.y + d.len);
+      rctx.lineTo(d.x + d.drift * 14, d.y + d.len);
       rctx.stroke();
+      if (d.bead) {
+        rctx.fillStyle = `rgba(235,246,248,${d.alpha * .9})`;
+        rctx.beginPath();
+        rctx.arc(d.x + d.drift * 14, d.y + d.len, d.width * .9, 0, Math.PI * 2);
+        rctx.fill();
+      }
     });
     requestAnimationFrame(tickRain);
   }
