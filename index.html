@@ -543,7 +543,7 @@
       { text: 'أكرهك', kind: 'hate' },
       { text: 'मैं तुमसे नफरत करता हूँ', kind: 'hate' },
       { text: 'あなたが憎い', kind: 'hate' },
-      { text: '널 미워해', kind: 'hate' },
+      { text: 'Vihaan sinut', kind: 'hate' },
       { text: 'ฉันเกลียดคุณ', kind: 'hate' },
       { text: 'Tôi ghét bạn', kind: 'hate' },
       { text: 'Aku benci kamu', kind: 'hate' }
@@ -553,10 +553,13 @@
       const love = document.createElement('span');
       love.className = `love-float${phrase.kind === 'hate' ? ' hate-float' : ''}`;
       love.textContent = phrase.text;
-      love.style.left = `${2 + Math.random() * 92}%`;
-      love.style.top = `${2 + Math.random() * 90}%`;
-      love.style.setProperty('--dx', `${-28 + Math.random() * 56}px`);
-      love.style.setProperty('--dy', `${16 + Math.random() * 20}px`);
+      const leftBands = [[1, 26], [16, 42], [38, 60], [56, 88]];
+      const band = leftBands[i % leftBands.length];
+      const lowerHalf = i % 5 >= 2;
+      love.style.left = `${band[0] + Math.random() * (band[1] - band[0])}%`;
+      love.style.top = lowerHalf ? `${46 + Math.random() * 46}%` : `${8 + Math.random() * 38}%`;
+      love.style.setProperty('--dx', `${-32 + Math.random() * 64}px`);
+      love.style.setProperty('--dy', `${14 + Math.random() * 24}px`);
       love.style.setProperty('--dur', '8s');
       love.style.setProperty('--delay', `${i * 0.4}s`);
       loveStage.appendChild(love);
