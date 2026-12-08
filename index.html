@@ -111,7 +111,7 @@
   .divider.death { grid-column:1/13; margin:70px 0 60px; min-height:640px; }
   .divider.death .lock-fill { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; opacity:.16; filter:grayscale(1) contrast(1.05); z-index:0; }
   .divider.death .death-main { position:relative; z-index:1; width:88%; height:auto; }
-  .divider.lily { margin:130px 0 30px; min-height:300px; }
+  .divider.lily { margin:130px 0 70px; min-height:300px; }
   .divider.lily img { height:310px; width:auto; }
 
   /* 新增图嵌回旧图右侧留白，允许轻微压边 */
@@ -173,13 +173,17 @@
     text-shadow:0 0 42px rgba(184,50,60,.14); }
   .closing .quote { font-size:13px; color:var(--dim); line-height:1.7; max-width:62%; }
   .closing .quote .en { display:block; font-family:"Cormorant Garamond",serif; font-size:12px; opacity:.75; }
-  .closing .vital { position:absolute; z-index:2; top:44%; right:4%; width:28%; opacity:.58; pointer-events:none; text-align:right; }
-  .closing .vital-clock { font-family:"JetBrains Mono",monospace; font-size:21px; font-weight:300; letter-spacing:.2em; color:var(--ink); line-height:1; margin-bottom:12px; transition:opacity .18s ease,text-shadow .18s ease; }
-  .closing .vital-clock.beat { opacity:1; text-shadow:0 0 14px rgba(236,236,236,.35); }
-  .closing .vital-ecg { display:block; width:100%; height:auto; overflow:visible; animation:vital-breathe 1s ease-in-out infinite; }
-  .closing .ecg-path { fill:none; stroke:var(--ink); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:.8; stroke-dasharray:100; stroke-dashoffset:100; animation:ecg-scan 2.8s ease-in-out infinite; }
-  @keyframes vital-breathe { 0%,100% { opacity:.5; } 12% { opacity:.9; } 24% { opacity:.6; } }
-  @keyframes ecg-scan { 0% { stroke-dashoffset:100; opacity:0; } 16% { opacity:.82; } 58% { stroke-dashoffset:0; opacity:.82; } 78% { opacity:.36; } 100% { stroke-dashoffset:-100; opacity:0; } }
+  .vital-stage { position:relative; min-height:380px; margin:24px 0 46px; display:flex; justify-content:center; }
+  .vital { width:66.67%; opacity:.64; pointer-events:none; text-align:left; }
+  .vital-clock { font-family:"JetBrains Mono",monospace; font-size:34px; font-weight:300; letter-spacing:.22em; color:var(--ink); line-height:1; margin-bottom:22px; transition:opacity .18s ease,text-shadow .18s ease; }
+  .vital-clock.beat { opacity:1; text-shadow:0 0 18px rgba(236,236,236,.42); }
+  .vital-ecg { display:block; width:100%; height:auto; overflow:visible; animation:vital-breathe 1s ease-in-out infinite; }
+  .ecg-path { fill:none; stroke:var(--ink); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.84; stroke-dasharray:100; stroke-dashoffset:100; filter:drop-shadow(0 0 5px rgba(236,236,236,.16)); animation:ecg-scan 2.8s ease-in-out infinite; }
+  .ecg-peak { fill:var(--ink); opacity:.2; transform-box:fill-box; transform-origin:center; animation:peak-flash 2.8s ease-in-out infinite; }
+  .ecg-peak.second { animation-delay:1.35s; }
+  @keyframes vital-breathe { 0%,100% { opacity:.52; } 12% { opacity:.92; } 24% { opacity:.62; } }
+  @keyframes ecg-scan { 0% { stroke-dashoffset:100; opacity:.24; } 16% { opacity:.84; } 58% { stroke-dashoffset:0; opacity:.84; } 78% { opacity:.34; } 100% { stroke-dashoffset:-100; opacity:.24; } }
+  @keyframes peak-flash { 0%,55%,100% { opacity:.18; transform:scale(.72); } 18%,28% { opacity:1; transform:scale(1.35); } }
 
   footer { position:relative; height:260px; }
 
@@ -236,8 +240,9 @@
     .closing .q-gaia { top:80% !important; right:4% !important; }
     .closing .q-bilingual { top:84% !important; left:6% !important; }
     .closing .q-cats { top:94% !important; left:20% !important; }
-    .closing .vital { top:32%; left:8%; right:auto; width:78%; text-align:left; }
-    .closing .vital-clock { font-size:17px; }
+    .vital-stage { min-height:260px; margin:10px 0 30px; }
+    .vital { width:86%; }
+    .vital-clock { font-size:22px; margin-bottom:16px; }
     .closing .ni { font-size:160px; }
   }
 </style>
@@ -351,18 +356,23 @@
     <div class="float-word mono quote q-gaia reveal" style="top:82%;right:7%;--fx:25px">𝑈𝑏𝑖 𝑡𝑢 𝐺𝑎𝑖𝑢𝑠, 𝑒𝑔𝑜 𝐺𝑎𝑖𝑎</div>
     <div class="float-word quote q-bilingual reveal" style="top:85%;left:10%;--fy:25px">In the struggle between yourself and the world second the world.<span class="en">在你与世界的斗争中，世界是第二位的。</span></div>
     <div class="float-word q-cats reveal" style="top:92%;left:31%;--fy:45px">I love Cats. -Meow Meow</div>
-    <div class="vital reveal" style="--fx:28px">
-      <div class="vital-clock" id="vitalClock" aria-label="current time">00:00:00</div>
-      <svg class="vital-ecg" viewBox="0 0 300 72" aria-hidden="true">
-        <path class="ecg-path" pathLength="100" d="M0 36 L38 36 L50 36 L60 22 L72 52 L84 10 L98 62 L110 36 L146 36 L184 36 L196 36 L206 22 L218 52 L230 10 L244 62 L256 36 L300 36"/>
-      </svg>
-    </div>
     <div class="ni-wrap reveal" style="--fy:30px;--delay:.12s"><span class="ni">妳</span></div>
   </section>
 
   <div class="divider lily reveal" style="--fy:60px">
     <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNoHbHeIMotpgKxTUd7ckChJnbc" alt="">
   </div>
+
+  <section class="vital-stage reveal" aria-label="heartbeat clock">
+    <div class="vital">
+      <div class="vital-clock" id="vitalClock" aria-label="current time">00:00:00</div>
+      <svg class="vital-ecg" viewBox="0 0 600 120" aria-hidden="true">
+        <path class="ecg-path" pathLength="100" d="M0 60 L70 60 L92 60 L108 34 L128 88 L148 14 L170 104 L188 60 L260 60 L330 60 L352 60 L368 34 L388 88 L408 14 L430 104 L448 60 L600 60"/>
+        <circle class="ecg-peak" cx="148" cy="14" r="4.5"/>
+        <circle class="ecg-peak second" cx="408" cy="14" r="4.5"/>
+      </svg>
+    </div>
+  </section>
 
   <footer>
     <img class="stage-flower flower-bottom" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hk09bjHRcoZqAqxhURbcakGjn5b" alt="">
