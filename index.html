@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-canvas-width="880" data-canvas-height="1800" style="width:880px;">
+<html lang="zh-CN" data-canvas-width="880" data-canvas-height="1800">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +7,14 @@
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #080808; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html, body { width:100%; min-height:100%; background:#111; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body::before { content:""; position:fixed; inset:0; z-index:0; background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BdCvbfJFVomEu8xPePdcuCu5nce") center/cover no-repeat fixed; filter:grayscale(1) brightness(.68) contrast(1.05); }
+  .glass { position:fixed; inset:0; z-index:1; background:rgba(8,8,10,.22); backdrop-filter:blur(7px) saturate(.82) brightness(.92); -webkit-backdrop-filter:blur(7px) saturate(.82) brightness(.92); pointer-events:none; }
+  #rain { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.72; }
   :root { --ink:#ececec; --dim:#929292; --faint:#565656; --cyan:#9fd6dd; --line:rgba(255,255,255,.15); }
   .grain { position:fixed; inset:0; z-index:20; pointer-events:none; opacity:.055;
     background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px); }
-  main[data-canvas-root] { width:880px; max-width:100%; margin:0 auto; padding:28px 34px 70px; overflow:hidden; }
+  main[data-canvas-root] { position:relative; z-index:2; width:880px; max-width:100%; min-height:100vh; margin:0 auto; padding:28px 34px 70px; overflow:hidden; background:rgba(8,8,8,.94); box-shadow:0 0 90px rgba(0,0,0,.55); }
 
   /* 顶栏 */
   .topbar { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line);
@@ -119,6 +122,8 @@
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+<div class="glass" aria-hidden="true"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
 <main data-canvas-root>
 
   <nav class="topbar">
@@ -189,6 +194,54 @@
 
   <footer></footer>
 </main>
+
+<script>
+  const rain = document.getElementById('rain');
+  const rctx = rain.getContext('2d');
+  let drops = [];
+
+  function resizeRain() {
+    rain.width = window.innerWidth;
+    rain.height = window.innerHeight;
+  }
+  function makeDrop(randomStart = false) {
+    return {
+      x: Math.random() * rain.width,
+      y: randomStart ? Math.random() * rain.height : -30,
+      len: 16 + Math.random() * 32,
+      speed: .45 + Math.random() * .75,
+      drift: -.08 + Math.random() * .16,
+      alpha: .06 + Math.random() * .14,
+      width: .6 + Math.random() * .8
+    };
+  }
+  function initRain() {
+    resizeRain();
+    const count = Math.min(46, Math.floor(window.innerWidth / 28));
+    drops = Array.from({ length: count }, () => makeDrop(true));
+  }
+  function tickRain() {
+    rctx.clearRect(0, 0, rain.width, rain.height);
+    drops.forEach((d) => {
+      d.y += d.speed;
+      d.x += d.drift;
+      if (d.y > rain.height + 30) Object.assign(d, makeDrop(false));
+      const gradient = rctx.createLinearGradient(d.x, d.y, d.x, d.y + d.len);
+      gradient.addColorStop(0, 'rgba(220,235,235,0)');
+      gradient.addColorStop(1, `rgba(220,235,235,${d.alpha})`);
+      rctx.strokeStyle = gradient;
+      rctx.lineWidth = d.width;
+      rctx.beginPath();
+      rctx.moveTo(d.x, d.y);
+      rctx.lineTo(d.x + d.drift * 12, d.y + d.len);
+      rctx.stroke();
+    });
+    requestAnimationFrame(tickRain);
+  }
+  initRain();
+  tickRain();
+  window.addEventListener('resize', initRain);
+</script>
 
 <script>
   const io = new IntersectionObserver((entries) => {
