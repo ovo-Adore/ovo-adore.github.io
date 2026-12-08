@@ -12,7 +12,7 @@
   .glass { position:fixed; inset:0; z-index:1; background:rgba(8,8,10,.2); backdrop-filter:blur(4px) saturate(.78) brightness(.92); -webkit-backdrop-filter:blur(4px) saturate(.78) brightness(.92); pointer-events:none; }
   .stage-flower { position:absolute; z-index:1; pointer-events:none; display:block; height:auto; filter:grayscale(1) contrast(1.06); opacity:.92; }
   .flower-top { top:54px; left:18px; width:250px; }
-  .flower-bottom { bottom:34px; right:24px; width:238px; }
+  .flower-bottom { bottom:6px; right:4px; width:238px; }
   .rain-texture { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.27; mix-blend-mode:soft-light; background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbS3b4urOoZAW5xddkkcZ0HLn7e") center/cover no-repeat; filter:grayscale(1) contrast(1.08) blur(.4px); }
   #rain { position:fixed; inset:0; z-index:4; pointer-events:none; opacity:.86; }
   :root { --ink:#ececec; --dim:#929292; --faint:#565656; --cyan:#9fd6dd; --line:rgba(255,255,255,.15); }
@@ -93,8 +93,9 @@
   .divider { position:relative; display:flex; align-items:center; justify-content:center; margin:120px 0 100px; min-height:220px; }
   .divider::before,.divider::after { content:""; position:absolute; top:50%; width:24%; height:1px; background:var(--line); }
   .divider::before { left:0; } .divider::after { right:0; }
+  .divider.death { margin:170px 0 160px; min-height:260px; }
   .divider.death img { width:88%; height:auto; }
-  .divider.lily { margin:130px 0 30px; min-height:300px; }
+  .divider.lily { margin:160px 0 30px; min-height:300px; }
   .divider.lily img { height:310px; width:auto; }
 
   /* 新增图嵌回旧图右侧留白，允许轻微压边 */
@@ -107,7 +108,10 @@
   /* 花体诗句留白区 */
   .poem-row { display:grid; grid-template-columns:1fr; gap:24px; align-items:center; margin:40px 0 120px; }
   .poem { font-family:"Great Vibes","Pinyon Script","Cormorant Garamond",serif; font-size:31px; line-height:2.05; letter-spacing:.04em; color:var(--ink); }
-  .poem .word { display:inline-block; opacity:0; transform:translateY(10px); transition:opacity .85s ease,transform .85s ease; }
+  .poem .line { display:block; margin:0 0 .35em; }
+  .poem .line:nth-child(2) { text-align:right; }
+  .poem .line:nth-child(4) { text-align:left; }
+  .poem .word { display:inline-block; opacity:0; transform:translateY(10px); transition:opacity 1.15s ease,transform 1.15s ease; }
   .poem.words-in .word { opacity:1; transform:none; }
   .poem .heart { color:#b8323c; font-size:1.62em; font-weight:600; margin:0 .08em; text-shadow:0 0 28px rgba(184,50,60,.16); }
 
@@ -131,7 +135,7 @@
     .w07.symbol-img { width:104px; }
     .w08.symbol-img { width:82px; }
     .flower-top { width:170px; top:42px; left:12px; }
-    .flower-bottom { width:160px; bottom:24px; right:12px; }
+    .flower-bottom { width:160px; bottom:8px; right:6px; }
     footer { height:190px; }
     .poem-row { gap:24px; margin:50px 0 80px; }
     .n01 { grid-column:6/13; margin-top:-236px; width:86%; }
@@ -231,7 +235,11 @@
 
   <section class="poem-row">
     <div class="poem reveal" data-script>
-      <p>Who rips his heart out of his chest at night, grasps at the rose. His are her petal and thorn, she lays light on his plate, she fills his glasses with haze, for him the shades of love rustle.</p>
+      <p class="line">Who rips his heart out of his chest at night,</p>
+      <p class="line">grasps at the rose.</p>
+      <p class="line">His are her petal and thorn, she lays light on his plate,</p>
+      <p class="line">she fills his glasses with haze,</p>
+      <p class="line">for him the shades of love rustle.</p>
     </div>
   </section>
 
@@ -368,11 +376,13 @@
 <script>
   function splitScriptPoems() {
     document.querySelectorAll('[data-script]').forEach((poem) => {
-      const p = poem.querySelector('p');
-      const words = p.textContent.trim().split(/\s+/);
-      p.innerHTML = words.map((w, i) => `<span class="word" style="transition-delay:${i * 85}ms">${w}</span>`).join(' ');
-      p.querySelectorAll('.word').forEach((span) => {
-        if (span.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'heart') span.classList.add('heart');
+      let wordIndex = 0;
+      poem.querySelectorAll('.line').forEach((line) => {
+        const words = line.textContent.trim().split(/\s+/);
+        line.innerHTML = words.map((w) => `<span class="word" style="transition-delay:${wordIndex++ * 140}ms">${w}</span>`).join(' ');
+        line.querySelectorAll('.word').forEach((span) => {
+          if (span.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'heart') span.classList.add('heart');
+        });
       });
     });
   }
