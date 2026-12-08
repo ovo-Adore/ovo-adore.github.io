@@ -10,7 +10,9 @@
   html, body { width:100%; min-height:100%; background:#111; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   body::before { content:""; position:fixed; inset:0; z-index:0; background:linear-gradient(rgba(8,8,10,.34),rgba(8,8,10,.52)), url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jsg2bxtD8offqKxXpjKcxidnnkd") center/cover no-repeat fixed; filter:grayscale(1) brightness(.72) contrast(1.04); }
   .glass { position:fixed; inset:0; z-index:1; background:rgba(8,8,10,.2); backdrop-filter:blur(4px) saturate(.78) brightness(.92); -webkit-backdrop-filter:blur(4px) saturate(.78) brightness(.92); pointer-events:none; }
-  .stage-bg { position:fixed; top:0; bottom:0; left:50%; transform:translateX(-50%); width:880px; max-width:100%; z-index:1; pointer-events:none; background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NaNfb3yRMoxCBIxNaVpcUjlLnqh") center top/100% auto no-repeat; }
+  .corner-flower { position:fixed; z-index:2; pointer-events:none; display:block; height:auto; filter:grayscale(1) contrast(1.06); }
+  .flower-top { top:-38px; left:max(-18px, calc(50% - 610px)); width:350px; }
+  .flower-bottom { bottom:-36px; right:max(-12px, calc(50% - 610px)); width:320px; }
   .rain-texture { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.27; mix-blend-mode:soft-light; background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbS3b4urOoZAW5xddkkcZ0HLn7e") center/cover no-repeat; filter:grayscale(1) contrast(1.08) blur(.4px); }
   #rain { position:fixed; inset:0; z-index:4; pointer-events:none; opacity:.86; }
   :root { --ink:#ececec; --dim:#929292; --faint:#565656; --cyan:#9fd6dd; --line:rgba(255,255,255,.15); }
@@ -114,6 +116,8 @@
     .float-word.mono { font-size:14px; }
     .w07.symbol-img { width:104px; }
     .w08.symbol-img { width:82px; }
+    .flower-top { width:230px; top:-20px; left:-12px; }
+    .flower-bottom { width:210px; bottom:-20px; right:-8px; }
     .w01,.w04,.w06,.w10 { grid-column:1/12; }
     .p01,.p10 { grid-column:1/13; }
     .p02,.p04,.p08,.p11 { grid-column:1/8; }
@@ -130,7 +134,8 @@
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="glass" aria-hidden="true"></div>
-<div class="stage-bg" aria-hidden="true"></div>
+<img class="corner-flower flower-top" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CsGrbAe7Toui9ExjIsMcz1Xlnte" alt="">
+<img class="corner-flower flower-bottom" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hk09bjHRcoZqAqxhURbcakGjn5b" alt="">
 <div class="rain-texture" aria-hidden="true"></div>
 <canvas id="rain" aria-hidden="true"></canvas>
 <main data-canvas-root>
