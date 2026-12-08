@@ -8,13 +8,13 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width:100%; min-height:100%; background:#111; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  body::before { content:""; position:fixed; inset:0; z-index:0; background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BdCvbfJFVomEu8xPePdcuCu5nce") center/cover no-repeat fixed; filter:grayscale(1) brightness(.68) contrast(1.05); }
-  .glass { position:fixed; inset:0; z-index:1; background:rgba(8,8,10,.22); backdrop-filter:blur(7px) saturate(.82) brightness(.92); -webkit-backdrop-filter:blur(7px) saturate(.82) brightness(.92); pointer-events:none; }
-  #rain { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.72; }
+  body::before { content:""; position:fixed; inset:0; z-index:0; background:linear-gradient(rgba(8,8,10,.34),rgba(8,8,10,.52)), url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jsg2bxtD8offqKxXpjKcxidnnkd") center/cover no-repeat fixed; filter:grayscale(1) brightness(.72) contrast(1.04); }
+  .glass { position:fixed; inset:0; z-index:1; background:rgba(8,8,10,.16); backdrop-filter:blur(3px) saturate(.82) brightness(.94); -webkit-backdrop-filter:blur(3px) saturate(.82) brightness(.94); pointer-events:none; }
+  #rain { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.58; }
   :root { --ink:#ececec; --dim:#929292; --faint:#565656; --cyan:#9fd6dd; --line:rgba(255,255,255,.15); }
   .grain { position:fixed; inset:0; z-index:20; pointer-events:none; opacity:.055;
     background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px); }
-  main[data-canvas-root] { position:relative; z-index:2; width:880px; max-width:100%; min-height:100vh; margin:0 auto; padding:28px 34px 70px; overflow:hidden; background:rgba(8,8,8,.94); box-shadow:0 0 90px rgba(0,0,0,.55); }
+  main[data-canvas-root] { position:relative; z-index:2; width:880px; max-width:100%; min-height:100vh; margin:0 auto; padding:28px 34px 70px; overflow:hidden; background:rgba(8,8,8,.78); backdrop-filter:blur(10px) saturate(.72); -webkit-backdrop-filter:blur(10px) saturate(.72); border-left:1px solid rgba(255,255,255,.1); border-right:1px solid rgba(255,255,255,.1); box-shadow:0 0 90px rgba(0,0,0,.55); }
 
   /* 顶栏 */
   .topbar { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line);
@@ -208,16 +208,16 @@
     return {
       x: Math.random() * rain.width,
       y: randomStart ? Math.random() * rain.height : -30,
-      len: 16 + Math.random() * 32,
-      speed: .45 + Math.random() * .75,
-      drift: -.08 + Math.random() * .16,
-      alpha: .06 + Math.random() * .14,
-      width: .6 + Math.random() * .8
+      len: 14 + Math.random() * 24,
+      speed: .22 + Math.random() * .34,
+      drift: -.05 + Math.random() * .1,
+      alpha: .05 + Math.random() * .12,
+      width: .6 + Math.random() * .7
     };
   }
   function initRain() {
     resizeRain();
-    const count = Math.min(46, Math.floor(window.innerWidth / 28));
+    const count = Math.min(36, Math.floor(window.innerWidth / 34));
     drops = Array.from({ length: count }, () => makeDrop(true));
   }
   function tickRain() {
