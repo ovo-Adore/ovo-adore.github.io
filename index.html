@@ -59,7 +59,7 @@
 
   .w01 { grid-column:1/10; margin:30px 0 74px; }
   .p01 { grid-column:1/11; --r:-1.6deg; --fx:-60px; margin-bottom:34px; }
-  .w02 { grid-column:9/13; margin:36px 0 104px; text-align:right; position:relative; top:-28px; }
+  .w02 { grid-column:9/13; margin:36px 0 150px; text-align:right; position:relative; top:-28px; }
   .p02 { grid-column:2/6; --r:3.2deg; --fy:70px; margin-top:20px; }
   .w03 { grid-column:7/12; margin:100px 0 50px; text-align:right; }
   .p03 { grid-column:7/13; --r:-3deg; --fx:70px; margin-top:8px; }
@@ -101,7 +101,7 @@
   /* 新增图嵌回旧图右侧留白，允许轻微压边 */
   .new-pick { position:relative; z-index:1; }
   .new-pick img { width:100%; filter:grayscale(1) contrast(1.06); }
-  .n01 { grid-column:7/12; margin-top:-118px; margin-left:auto; width:78%; --r:2.8deg; }
+  .n01 { grid-column:7/12; margin-top:-46px; margin-left:auto; width:78%; --r:2.8deg; }
   .n02 { grid-column:5/10; margin-top:-126px; width:72%; --r:-3.3deg; }
   .n03 { grid-column:7/12; margin-top:-104px; margin-left:auto; width:80%; --r:1.8deg; }
   .n04 { grid-column:1/8; margin-top:-34px; width:76%; --r:-1.5deg; }
@@ -122,8 +122,16 @@
   .deco-ring { grid-column:1/8; margin:-80px 0 20px; width:100%; --r:-2deg; }
   .rope-cut { grid-column:1/13; width:125%; margin:-900px 0 -260px; margin-left:-12.5%; --r:1.2deg; }
   .rope-cut img { filter:contrast(1.05); opacity:.72; }
-  .right-cut { position:absolute; left:0; top:18px; width:100%; height:720px; z-index:2; pointer-events:none; }
-  .right-cut img { display:block; width:100%; height:100%; object-fit:fill; filter:contrast(1.05); opacity:.54; }
+  .r-part { position:absolute; z-index:2; pointer-events:none; opacity:.58; filter:contrast(1.05); }
+  .r-part img { display:block; width:100%; height:auto; }
+  .rp-title { top:82px; left:18px; width:270px; }
+  .rp-x { top:28px; right:22px; width:78px; }
+  .rp-question { top:190px; left:6px; width:38px; }
+  .rp-free { top:170px; right:0; width:190px; }
+  .rp-power { top:420px; left:0; width:190px; }
+  .rp-hier { top:455px; right:10px; width:150px; }
+  .rp-left { top:535px; left:6px; width:150px; }
+  .rp-big { top:500px; left:350px; width:230px; }
   .x01 { grid-column:1/6; margin:10px 0 34px; }
   .x02 { grid-column:8/13; margin:24px 0 18px; text-align:right; }
   .x03 { grid-column:8/13; margin:42px 0 24px; text-align:right; }
@@ -177,7 +185,14 @@
     .deco-heart { grid-column:4/13; width:100%; margin:-80px 0 0; }
     .deco-ring { grid-column:1/8; width:100%; margin:-40px 0 0; }
     .rope-cut { width:150%; margin:-640px -25% -150px; margin-left:-25%; --r:-0.3deg; }
-    .right-cut { top:18px; height:470px; }
+    .rp-title { top:70px; left:10px; width:190px; }
+    .rp-x { top:20px; right:10px; width:54px; }
+    .rp-question { top:170px; left:4px; width:28px; }
+    .rp-free { top:150px; right:0; width:130px; }
+    .rp-power { top:360px; left:0; width:130px; }
+    .rp-hier { top:390px; right:6px; width:100px; }
+    .rp-left { top:450px; left:4px; width:100px; }
+    .rp-big { top:300px; left:150px; width:150px; }
     .n01 { grid-column:6/13; margin-top:-236px; width:86%; }
     .n02 { grid-column:6/13; margin-top:-214px; width:82%; }
     .n03 { grid-column:6/13; margin-top:-188px; width:84%; }
@@ -235,7 +250,14 @@
     <div class="float-word big w01 reveal" style="--fx:-45px">关心自我拯救，把我们推向未来</div>
     <figure class="piece p01 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VuBqbz06Wou3z9xM3gQcjLtFnmh" alt=""></figure>
     <div class="float-word cyan w02 reveal" style="--fx:35px">今夜我陪你化成灰</div>
-    <figure class="deco-cut right-cut reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MxAtbmTHEo8RgQxI4sOc077QnD5" alt="RIGHT 支配拼贴"></figure>
+    <img class="r-part rp-title reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NTeDbhCY4og41bxCONScWJKGnhb" alt="RIGHT 标题模块">
+    <img class="r-part rp-x reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XSXMb8FsAoBW44xkRAHcRDtSnOb" alt="X 符号模块">
+    <img class="r-part rp-question reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S4bibdl6wouzZPxt8F8chlednIg" alt="问号模块">
+    <img class="r-part rp-free reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Sv9zbu2aQoZ5lfxPpQvcip9Lnzb" alt="自由控制模块">
+    <img class="r-part rp-power reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jj3ZblalGok8q6xGziMcKCJxn2e" alt="权利支配模块">
+    <img class="r-part rp-hier reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QXtFbnkmooGwkmxccuqcXBylnPh" alt="Hierarch 模块">
+    <img class="r-part rp-left reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PL89bmuf9o0bMcxBSMycOz3HnEc" alt="左侧英文模块">
+    <img class="r-part rp-big reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFXRbFkbKot5YLxZSAxcLIk2nXe" alt="绝对意志模块">
     <img class="vogue-cut reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QOGUb8Mjyoozb1x3ovDcZYalnxe" alt="斜线杂志素材">
     <figure class="piece p02 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O2hVboIF2os97dxwfGrcXP3jnrd" alt=""></figure>
     <figure class="new-pick n01 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HQEGb1Jx6oG5mNx9mwVcAl1Bn9f" alt=""></figure>
