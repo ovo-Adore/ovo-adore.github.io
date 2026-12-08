@@ -111,8 +111,15 @@
   .float-word.med { font-size:18px; }
   .float-word.dim { color:var(--dim); }
   .new-line { display:block; margin-top:6px; color:var(--dim); font-size:14px; letter-spacing:.06em; }
-  .birds01 { position:relative; z-index:1; grid-column:1/7; margin-top:-70px; width:100%; --r:-2deg; }
+  .birds01 { position:relative; z-index:2; grid-column:1/7; margin-top:-70px; width:100%; --r:-2deg; }
   .birds01 img { display:block; width:100%; height:auto; opacity:.9; filter:grayscale(1) contrast(1.05); }
+
+  /* 新增透明抠图装饰：层级在图片之上、文字之下 */
+  .deco-cut { position:relative; z-index:2; pointer-events:none; }
+  .deco-cut img { display:block; width:100%; height:auto; opacity:.74; filter:grayscale(1) contrast(1.05); }
+  .deco-moon { grid-column:1/10; margin:-80px 0 -40px; width:100%; --r:-1.6deg; }
+  .deco-heart { grid-column:4/13; margin:-130px 0 -20px; width:100%; margin-left:auto; --r:1.8deg; }
+  .deco-ring { grid-column:1/8; margin:-80px 0 20px; width:100%; --r:-2deg; }
   .x01 { grid-column:1/6; margin:10px 0 34px; }
   .x02 { grid-column:8/13; margin:24px 0 18px; text-align:right; }
   .x03 { grid-column:8/13; margin:42px 0 24px; text-align:right; }
@@ -131,9 +138,9 @@
   .v05 { grid-column:7/12; margin:24px 0 12px; text-align:right; }
   .v06 { grid-column:1/8; margin:28px 0 18px; }
 
-  /* 结尾铺满图 */
-  .final-cover { position:relative; margin:40px -34px 24px; height:72vh; min-height:420px; overflow:hidden; }
-  .final-cover img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; filter:grayscale(1) contrast(1.05); }
+  /* 结尾拼贴图：宽度对齐黑幕内容区 */
+  .final-collage { position:relative; margin:40px 0 24px; }
+  .final-collage img { display:block; width:100%; height:auto; filter:grayscale(1) contrast(1.05); }
 
   /* VOGUE 斜线抠图素材：宽度固定，纵向拉长，允许压图 */
   .vogue-cut { position:absolute; z-index:2; left:-1%; top:646px; width:33%; height:620px; object-fit:fill; opacity:.68; pointer-events:none; filter:grayscale(1) contrast(1.05); }
@@ -160,8 +167,11 @@
     .flower-top { width:170px; top:42px; left:12px; }
     .flower-bottom { width:160px; bottom:8px; right:6px; }
     footer { height:190px; }
-    .final-cover { margin:30px -18px 20px; height:58vh; min-height:340px; }
+    .final-collage { margin:30px 0 20px; }
     .vogue-cut { left:-4%; top:610px; width:44%; height:500px; opacity:.58; }
+    .deco-moon { grid-column:1/12; width:100%; margin:-50px 0 -20px; }
+    .deco-heart { grid-column:4/13; width:100%; margin:-80px 0 0; }
+    .deco-ring { grid-column:1/8; width:100%; margin:-40px 0 0; }
     .n01 { grid-column:6/13; margin-top:-236px; width:86%; }
     .n02 { grid-column:6/13; margin-top:-214px; width:82%; }
     .n03 { grid-column:6/13; margin-top:-188px; width:84%; }
@@ -231,6 +241,7 @@
     <div class="verse v04 reveal" style="--fx:-25px">今晚的宇宙具有<span class="hl">遗忘的浩淼</span>和<span class="hl">狂热的精确</span></div>
     <div class="float-word w05 reveal" style="--fx:40px">我的心略大于整个宇宙</div>
     <figure class="piece p05 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y0OEbOQVhoGvwixcnUNc1YBonk9" alt=""></figure>
+    <figure class="deco-cut deco-moon reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C2FUbDyntoQsLuxqOiJckpvYnEc" alt="月相弧线"></figure>
     <div class="float-word w06 reveal" style="--fy:-35px">也许明天，也许永远</div>
     <figure class="piece p06 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qj5vbeH5WoJe0rxmaOecAkEYnYd" alt=""></figure>
     <img class="symbol-img w07 reveal" style="--fx:35px" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VpOObjP7kotxIWxCgM7cIUzmndb" alt="☁︎҉">
@@ -241,6 +252,7 @@
     <figure class="piece scrap p08 reveal"><span class="tape" aria-hidden="true"></span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KfWTbyx8noEaUCxsInVcppSznhc" alt=""></figure>
     <figure class="new-pick n03 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HLUnbGiugoe4LKxZzwice1Cyn8b" alt=""></figure>
     <div class="verse v02 reveal" style="--fy:30px"><span class="deco">⛈</span><span class="hl">废墟之鸟</span>使自己摆脱死亡，它在阳光下的灰石中筑巢，它超越了所有悲哀，所有记忆，它深知<span class="hl">永恒</span>中没有明天。<span class="script">L'oiseau des ruines se délivre de la mort, Il fait son nid dans les pierres grises sous le soleil, Il dépasse toute tristesse, toute mémoire, Il sait qu'en l'éternité il n'y a pas de lendemain.</span></div>
+    <figure class="deco-cut deco-heart reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MXm7bWEPyog188xlhPscV3iZnCe" alt="心形轨道"></figure>
     <div class="divider death reveal" style="--fy:55px">
       <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D3OpbJa9FoQLPZxZXzkcU1hzngd" alt="">
     </div>
@@ -255,6 +267,7 @@
     <div class="float-word mono med dim x03 reveal" style="--fx:30px">We cry for those who burned beneath the flame While we all sup sorrow with the poor</div>
     <div class="float-word mono w11 reveal" style="--fx:30px">哎呀...</div>
     <figure class="piece p11 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ELVpb9uZFo9snRxShcdclIADnsc" alt=""></figure>
+    <figure class="deco-cut deco-ring reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LToZbSIo4oiU6Ix8Tu7cS6n2n0e" alt="飞鸟圆环"></figure>
     <div class="float-word big x04 reveal" style="--fx:-30px">We cry for those who burned beneath the flame<span class="new-line">我们为那些被焚烧成灰的可怜之人哭泣</span></div>
     <div class="float-word cyan w12 reveal" style="--fx:40px">别来无恙</div>
     <figure class="piece p12 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TPyub628coS98NxXovvcPqvUnJc" alt=""></figure>
@@ -277,8 +290,8 @@
     <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNoHbHeIMotpgKxTUd7ckChJnbc" alt="">
   </div>
 
-  <section class="final-cover reveal">
-    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YYG1b3v21oDgsyxT5BFcuMfmnld" alt="黑白蝴蝶与花稿">
+  <section class="final-collage reveal">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XUfrbURc6oIWC6xSMJkcDIEknne" alt="囚鸟失途拼贴">
   </section>
 
   <footer>
