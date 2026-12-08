@@ -131,15 +131,12 @@
   .v05 { grid-column:7/12; margin:24px 0 12px; text-align:right; }
   .v06 { grid-column:1/8; margin:28px 0 18px; }
 
-  /* 花体诗句留白区 */
-  .poem-row { display:grid; grid-template-columns:1fr; gap:24px; align-items:center; margin:40px 0 120px; }
-  .poem { font-family:"Great Vibes","Pinyon Script","Cormorant Garamond",serif; font-size:31px; line-height:2.05; letter-spacing:.04em; color:var(--ink); }
-  .poem .line { display:block; margin:0 0 .35em; }
-  .poem .line:nth-child(2) { text-align:right; }
-  .poem .line:nth-child(4) { text-align:left; }
-  .poem .word { display:inline-block; opacity:0; transform:translateY(10px); transition:opacity 1.15s ease,transform 1.15s ease; }
-  .poem.words-in .word { opacity:1; transform:none; }
-  .poem .heart { color:#b8323c; font-size:1.62em; font-weight:600; margin:0 .08em; text-shadow:0 0 28px rgba(184,50,60,.16); }
+  /* 结尾铺满图 */
+  .final-cover { position:relative; margin:40px -34px 24px; height:72vh; min-height:420px; overflow:hidden; }
+  .final-cover img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; filter:grayscale(1) contrast(1.05); }
+
+  /* VOGUE 斜线抠图素材：宽度固定，纵向拉长，允许压图 */
+  .vogue-cut { position:absolute; z-index:2; left:-1%; top:646px; width:33%; height:620px; object-fit:fill; opacity:.68; pointer-events:none; filter:grayscale(1) contrast(1.05); }
 
   /* 结尾散落文字与红色中心字 */
   .closing { display:block; position:relative; height:820px; margin-top:20px; }
@@ -163,7 +160,8 @@
     .flower-top { width:170px; top:42px; left:12px; }
     .flower-bottom { width:160px; bottom:8px; right:6px; }
     footer { height:190px; }
-    .poem-row { gap:24px; margin:50px 0 80px; }
+    .final-cover { margin:30px -18px 20px; height:58vh; min-height:340px; }
+    .vogue-cut { left:-4%; top:610px; width:44%; height:500px; opacity:.58; }
     .n01 { grid-column:6/13; margin-top:-236px; width:86%; }
     .n02 { grid-column:6/13; margin-top:-214px; width:82%; }
     .n03 { grid-column:6/13; margin-top:-188px; width:84%; }
@@ -175,7 +173,6 @@
     .v03,.v05 { grid-column:6/13; }
     .verse { font-size:16px; }
     .verse .script { font-size:22px; }
-    .poem { font-size:25px; line-height:1.9; }
     .w01,.w04,.w06,.w10 { grid-column:1/12; }
     .p01,.p10 { grid-column:1/13; }
     .p02,.p04,.p08,.p11 { grid-column:1/8; }
@@ -222,6 +219,7 @@
     <div class="float-word big w01 reveal" style="--fx:-45px">关心自我拯救，把我们推向未来</div>
     <figure class="piece p01 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VuBqbz06Wou3z9xM3gQcjLtFnmh" alt=""></figure>
     <div class="float-word cyan w02 reveal" style="--fx:35px">今夜我陪你化成灰</div>
+    <img class="vogue-cut reveal" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QOGUb8Mjyoozb1x3ovDcZYalnxe" alt="斜线杂志素材">
     <figure class="piece p02 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O2hVboIF2os97dxwfGrcXP3jnrd" alt=""></figure>
     <figure class="new-pick n01 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HQEGb1Jx6oG5mNx9mwVcAl1Bn9f" alt=""></figure>
     <div class="verse v05 reveal" style="--fx:30px"><span class="deco">𖤐</span>爱上一个人，就好像创了一种<span class="hl">信仰</span>，侍奉着一个随时会陨落的<span class="hl">神</span>。</div>
@@ -279,14 +277,8 @@
     <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNoHbHeIMotpgKxTUd7ckChJnbc" alt="">
   </div>
 
-  <section class="poem-row">
-    <div class="poem reveal" data-script>
-      <p class="line">Who rips his heart out of his chest at night,</p>
-      <p class="line">grasps at the rose.</p>
-      <p class="line">His are her petal and thorn, she lays light on his plate,</p>
-      <p class="line">she fills his glasses with haze,</p>
-      <p class="line">for him the shades of love rustle.</p>
-    </div>
+  <section class="final-cover reveal">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YYG1b3v21oDgsyxT5BFcuMfmnld" alt="黑白蝴蝶与花稿">
   </section>
 
   <footer>
@@ -420,27 +412,10 @@
 </script>
 
 <script>
-  function splitScriptPoems() {
-    document.querySelectorAll('[data-script]').forEach((poem) => {
-      let wordIndex = 0;
-      poem.querySelectorAll('.line').forEach((line) => {
-        const words = line.textContent.trim().split(/\s+/);
-        line.innerHTML = words.map((w) => `<span class="word" style="transition-delay:${wordIndex++ * 140}ms">${w}</span>`).join(' ');
-        line.querySelectorAll('.word').forEach((span) => {
-          if (span.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'heart') span.classList.add('heart');
-        });
-      });
-    });
-  }
-  splitScriptPoems();
-
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("in");
-        if (entry.target.hasAttribute('data-script')) {
-          setTimeout(() => entry.target.classList.add("words-in"), 180);
-        }
         io.unobserve(entry.target);
       }
     });
