@@ -73,7 +73,7 @@
   .p07 { grid-column:8/13; --r:3.6deg; --fx:60px; margin-top:30px; }
   .w08 { grid-column:1/5; margin:70px 0 26px; }
   .p08 { grid-column:2/7; --r:-3.4deg; --fy:70px; margin-top:12px; }
-  .w09 { grid-column:8/13; margin:100px 0 30px; text-align:right; }
+  .w09 { grid-column:8/13; margin:30px 0 30px; text-align:right; }
   .p09 { grid-column:7/12; --r:2deg; --fx:55px; margin-top:18px; }
   .w10 { grid-column:1/9; margin:84px 0 58px; }
   .p10 { grid-column:1/11; --r:-1.4deg; --fy:65px; }
@@ -93,9 +93,9 @@
   .divider { position:relative; display:flex; align-items:center; justify-content:center; margin:120px 0 100px; min-height:220px; }
   .divider::before,.divider::after { content:""; position:absolute; top:50%; width:24%; height:1px; background:var(--line); }
   .divider::before { left:0; } .divider::after { right:0; }
-  .divider.death { margin:170px 0 160px; min-height:260px; }
+  .divider.death { grid-column:1/13; margin:70px 0 60px; min-height:220px; }
   .divider.death img { width:88%; height:auto; }
-  .divider.lily { margin:160px 0 30px; min-height:300px; }
+  .divider.lily { margin:130px 0 30px; min-height:300px; }
   .divider.lily img { height:310px; width:auto; }
 
   /* 新增图嵌回旧图右侧留白，允许轻微压边 */
@@ -204,6 +204,9 @@
     <img class="symbol-img w08 reveal" style="--fx:-30px" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W8YzbZyvnoP3iRxPDQAcmCDZn4d" alt="№">
     <figure class="piece scrap p08 reveal"><span class="tape" aria-hidden="true"></span><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KfWTbyx8noEaUCxsInVcppSznhc" alt=""></figure>
     <figure class="new-pick n03 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HLUnbGiugoe4LKxZzwice1Cyn8b" alt=""></figure>
+    <div class="divider death reveal" style="--fy:55px">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D3OpbJa9FoQLPZxZXzkcU1hzngd" alt="">
+    </div>
     <div class="float-word mono cyan w09 reveal" style="--fx:35px">Pertenezco a ti</div>
     <figure class="piece p09 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IPwKb6Jb5oNGdQxh6Yzc5PKmngf" alt=""></figure>
     <div class="float-word big w10 reveal" style="--fx:-45px">人生而自由却无往不在枷锁之中</div>
@@ -213,10 +216,6 @@
     <div class="float-word cyan w12 reveal" style="--fx:40px">别来无恙</div>
     <figure class="piece p12 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TPyub628coS98NxXovvcPqvUnJc" alt=""></figure>
   </section>
-
-  <div class="divider death reveal" style="--fy:55px">
-    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D3OpbJa9FoQLPZxZXzkcU1hzngd" alt="">
-  </div>
 
   <section class="board closing">
     <div class="float-word mono cyan reveal" style="top:5%;left:2%;--fx:-35px">forever...</div>
