@@ -15,7 +15,7 @@
   :root { --ink:#ececec; --dim:#929292; --faint:#565656; --cyan:#9fd6dd; --line:rgba(255,255,255,.15); }
   .grain { position:fixed; inset:0; z-index:20; pointer-events:none; opacity:.055;
     background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px); }
-  main[data-canvas-root] { position:relative; z-index:2; width:880px; max-width:100%; min-height:100vh; margin:0 auto; padding:28px 34px 70px; overflow:hidden; background:rgba(8,8,8,.78); backdrop-filter:blur(10px) saturate(.72); -webkit-backdrop-filter:blur(10px) saturate(.72); border-left:1px solid rgba(255,255,255,.1); border-right:1px solid rgba(255,255,255,.1); box-shadow:0 0 90px rgba(0,0,0,.55); }
+  main[data-canvas-root] { position:relative; z-index:2; width:880px; max-width:100%; min-height:100vh; margin:0 auto; padding:28px 34px 70px; overflow:hidden; background:linear-gradient(rgba(8,8,8,.46),rgba(8,8,8,.58)), url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ShbGb0G8iovJAexMTaAc6tpMnUb") center top/cover no-repeat; background-color:#080808; backdrop-filter:blur(10px) saturate(.72); -webkit-backdrop-filter:blur(10px) saturate(.72); border-left:1px solid rgba(255,255,255,.1); border-right:1px solid rgba(255,255,255,.1); box-shadow:0 0 90px rgba(0,0,0,.55); }
 
   /* 顶栏 */
   .topbar { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line);
