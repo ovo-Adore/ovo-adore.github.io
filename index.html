@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Only</title>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@300;400&family=Great+Vibes&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width:100%; min-height:100%; background:#111; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -97,6 +97,25 @@
   .divider.lily { margin:130px 0 30px; min-height:300px; }
   .divider.lily img { height:310px; width:auto; }
 
+  /* 新增拼贴横排：两张旧小图 + 两张新大图 */
+  .new-row { display:flex; align-items:center; justify-content:center; flex-wrap:nowrap; gap:20px; margin:90px 0 100px; }
+  .mini-pick { width:17%; }
+  .mini-pick img { width:100%; filter:grayscale(1) contrast(1.05); }
+  .big-pick { width:29%; }
+  .big-pick img { width:100%; filter:grayscale(1) contrast(1.06); }
+  .pick-a { --r:-2.4deg; }
+  .pick-b { --r:2.8deg; }
+  .pick-c { --r:1.7deg; }
+  .pick-d { --r:-3.3deg; }
+
+  /* 花体诗句留白区 */
+  .poem-row { display:grid; grid-template-columns:5fr 7fr; gap:36px; align-items:center; margin:20px 0 120px; }
+  .poem-img img { width:100%; filter:grayscale(1) contrast(1.06); }
+  .poem { font-family:"Great Vibes","Pinyon Script","Cormorant Garamond",serif; font-size:31px; line-height:2.05; letter-spacing:.04em; color:var(--ink); }
+  .poem .word { display:inline-block; opacity:0; transform:translateY(10px); transition:opacity .85s ease,transform .85s ease; }
+  .poem.words-in .word { opacity:1; transform:none; }
+  .poem .heart { color:#b8323c; font-size:1.62em; font-weight:600; margin:0 .08em; text-shadow:0 0 28px rgba(184,50,60,.16); }
+
   /* 结尾散落文字与红色中心字 */
   .closing { display:block; position:relative; height:820px; margin-top:20px; }
   .closing .float-word { position:absolute; margin:0; z-index:2; }
@@ -119,6 +138,11 @@
     .flower-top { width:170px; top:42px; left:12px; }
     .flower-bottom { width:160px; bottom:24px; right:12px; }
     footer { height:190px; }
+    .new-row { flex-wrap:wrap; gap:22px; margin:60px 0; }
+    .mini-pick { width:42%; }
+    .big-pick { width:52%; }
+    .poem-row { grid-template-columns:1fr; gap:24px; margin:50px 0 80px; }
+    .poem { font-size:25px; line-height:1.9; }
     .w01,.w04,.w06,.w10 { grid-column:1/12; }
     .p01,.p10 { grid-column:1/13; }
     .p02,.p04,.p08,.p11 { grid-column:1/8; }
@@ -186,6 +210,20 @@
     <figure class="piece p11 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ELVpb9uZFo9snRxShcdclIADnsc" alt=""></figure>
     <div class="float-word cyan w12 reveal" style="--fx:40px">别来无恙</div>
     <figure class="piece p12 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TPyub628coS98NxXovvcPqvUnJc" alt=""></figure>
+  </section>
+
+  <section class="new-row" aria-label="mixed collage">
+    <figure class="mini-pick pick-a reveal" style="--r:-2.4deg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O2hVboIF2os97dxwfGrcXP3jnrd" alt=""></figure>
+    <figure class="big-pick pick-b reveal" style="--r:2.8deg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HQEGb1Jx6oG5mNx9mwVcAl1Bn9f" alt=""></figure>
+    <figure class="mini-pick pick-c reveal" style="--r:1.7deg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KfWTbyx8noEaUCxsInVcppSznhc" alt=""></figure>
+    <figure class="big-pick pick-d reveal" style="--r:-3.3deg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z06lbT8lkoeS6KxWmC3cG7BXnDe" alt=""></figure>
+  </section>
+
+  <section class="poem-row">
+    <figure class="poem-img reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HLUnbGiugoe4LKxZzwice1Cyn8b" alt=""></figure>
+    <div class="poem reveal" data-script>
+      <p>Who rips his heart out of his chest at night, grasps at the rose. His are her petal and thorn, she lays light on his plate, she fills his glasses with haze, for him the shades of love rustle.</p>
+    </div>
   </section>
 
   <div class="divider death reveal" style="--fy:55px">
@@ -338,10 +376,25 @@
 </script>
 
 <script>
+  function splitScriptPoems() {
+    document.querySelectorAll('[data-script]').forEach((poem) => {
+      const p = poem.querySelector('p');
+      const words = p.textContent.trim().split(/\s+/);
+      p.innerHTML = words.map((w, i) => `<span class="word" style="transition-delay:${i * 85}ms">${w}</span>`).join(' ');
+      p.querySelectorAll('.word').forEach((span) => {
+        if (span.textContent.replace(/[^a-z]/gi, '').toLowerCase() === 'heart') span.classList.add('heart');
+      });
+    });
+  }
+  splitScriptPoems();
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("in");
+        if (entry.target.dataset.script) {
+          setTimeout(() => entry.target.classList.add("words-in"), 180);
+        }
         io.unobserve(entry.target);
       }
     });
