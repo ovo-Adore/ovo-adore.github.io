@@ -59,7 +59,7 @@
 
   .w01 { grid-column:1/10; margin:30px 0 74px; }
   .p01 { grid-column:1/11; --r:-1.6deg; --fx:-60px; margin-bottom:34px; }
-  .w02 { grid-column:9/13; margin:36px 0 70px; text-align:right; }
+  .w02 { grid-column:9/13; margin:36px 0 104px; text-align:right; position:relative; top:-28px; }
   .p02 { grid-column:2/6; --r:3.2deg; --fy:70px; margin-top:20px; }
   .w03 { grid-column:7/12; margin:100px 0 50px; text-align:right; }
   .p03 { grid-column:7/13; --r:-3deg; --fx:70px; margin-top:8px; }
@@ -101,15 +101,10 @@
   /* 新增图嵌回旧图右侧留白，允许轻微压边 */
   .new-pick { position:relative; z-index:1; }
   .new-pick img { width:100%; filter:grayscale(1) contrast(1.06); }
-  .n01 { grid-column:5/10; margin-top:28px; width:68%; --r:2.8deg; }
+  .n01 { grid-column:7/12; margin-top:-118px; margin-left:auto; width:78%; --r:2.8deg; }
   .n02 { grid-column:5/10; margin-top:-126px; width:72%; --r:-3.3deg; }
   .n03 { grid-column:7/12; margin-top:-104px; margin-left:auto; width:80%; --r:1.8deg; }
   .n04 { grid-column:1/8; margin-top:-34px; width:76%; --r:-1.5deg; }
-
-  .thread-svg { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:visible; }
-  .thread-svg .thread-group { animation:threadSway 3.4s ease-in-out infinite; }
-  .thread-svg path { fill:none; stroke:rgba(184,50,60,.32); stroke-width:.95; stroke-linecap:round; stroke-linejoin:round; }
-  @keyframes threadSway { 0%,100% { transform:translate(0,0); } 50% { transform:translate(1.2px,-1px); } }
 
   /* 花体诗句留白区 */
   .poem-row { display:grid; grid-template-columns:1fr; gap:24px; align-items:center; margin:40px 0 120px; }
@@ -192,7 +187,6 @@
   </section>
 
   <section class="board">
-    <svg class="thread-svg" aria-hidden="true"><g class="thread-group"><path class="thread-path" d=""/></g></svg>
     <div class="float-word big w01 reveal" style="--fx:-45px">关心自我拯救，把我们推向未来</div>
     <figure class="piece p01 reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VuBqbz06Wou3z9xM3gQcjLtFnmh" alt=""></figure>
     <div class="float-word cyan w02 reveal" style="--fx:35px">今夜我陪你化成灰</div>
@@ -408,40 +402,6 @@
     });
   }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-  function drawThread() {
-    const board = document.querySelector('.board');
-    const svg = board && board.querySelector('.thread-svg');
-    const heart = board && board.querySelector('.p06');
-    const mid = board && board.querySelector('.n04');
-    const star = board && board.querySelector('.p07');
-    if (!board || !svg || !heart || !mid || !star) return;
-
-    const b = board.getBoundingClientRect();
-    const center = (el) => {
-      const r = el.getBoundingClientRect();
-      return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 };
-    };
-    const [a, c, d] = [heart, mid, star].map(center);
-    svg.setAttribute('width', board.scrollWidth);
-    svg.setAttribute('height', board.scrollHeight);
-    svg.setAttribute('viewBox', `0 0 ${board.scrollWidth} ${board.scrollHeight}`);
-    const mx = (a.x + c.x) / 2;
-    const my = (a.y + c.y) / 2;
-    const loopX = mx - 96;
-    const threadPath = `M ${a.x} ${a.y}
-      C ${a.x - 88} ${a.y + 34}, ${loopX - 18} ${my - 68}, ${loopX} ${my}
-      C ${loopX + 18} ${my + 68}, ${c.x - 82} ${c.y + 20}, ${c.x} ${c.y}
-      C ${c.x + 70} ${c.y + 55}, ${d.x - 120} ${d.y + 45}, ${d.x - 28} ${d.y}
-      C ${d.x + 10} ${d.y}, ${d.x} ${d.y - 22}, ${d.x} ${d.y}`;
-    svg.querySelector('.thread-path').setAttribute('d', threadPath);
-  }
-  drawThread();
-  window.addEventListener('load', drawThread);
-  window.addEventListener('resize', drawThread);
-  setTimeout(drawThread, 300);
-  setTimeout(drawThread, 900);
-  setTimeout(drawThread, 1500);
 </script>
 </body>
 </html>
