@@ -10,15 +10,15 @@
   html, body { width:100%; min-height:100%; background:#111; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   body::before { content:""; position:fixed; inset:0; z-index:0; background:linear-gradient(rgba(8,8,10,.34),rgba(8,8,10,.52)), url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jsg2bxtD8offqKxXpjKcxidnnkd") center/cover no-repeat fixed; filter:grayscale(1) brightness(.72) contrast(1.04); }
   .glass { position:fixed; inset:0; z-index:1; background:rgba(8,8,10,.2); backdrop-filter:blur(4px) saturate(.78) brightness(.92); -webkit-backdrop-filter:blur(4px) saturate(.78) brightness(.92); pointer-events:none; }
-  .corner-flower { position:fixed; z-index:2; pointer-events:none; display:block; height:auto; filter:grayscale(1) contrast(1.06); }
-  .flower-top { top:-38px; left:max(-18px, calc(50% - 610px)); width:350px; }
-  .flower-bottom { bottom:-36px; right:max(-12px, calc(50% - 610px)); width:320px; }
+  .stage-flower { position:absolute; z-index:1; pointer-events:none; display:block; height:auto; filter:grayscale(1) contrast(1.06); opacity:.92; }
+  .flower-top { top:54px; left:18px; width:250px; }
+  .flower-bottom { bottom:34px; right:24px; width:238px; }
   .rain-texture { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.27; mix-blend-mode:soft-light; background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbS3b4urOoZAW5xddkkcZ0HLn7e") center/cover no-repeat; filter:grayscale(1) contrast(1.08) blur(.4px); }
   #rain { position:fixed; inset:0; z-index:4; pointer-events:none; opacity:.86; }
   :root { --ink:#ececec; --dim:#929292; --faint:#565656; --cyan:#9fd6dd; --line:rgba(255,255,255,.15); }
   .grain { position:fixed; inset:0; z-index:20; pointer-events:none; opacity:.055;
     background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px); }
-  main[data-canvas-root] { position:relative; z-index:2; width:880px; max-width:100%; min-height:100vh; margin:0 auto; padding:28px 34px 70px; overflow:hidden; background:rgba(8,8,8,.3); backdrop-filter:blur(10px) saturate(.72); -webkit-backdrop-filter:blur(10px) saturate(.72); border-left:1px solid rgba(255,255,255,.1); border-right:1px solid rgba(255,255,255,.1); box-shadow:0 0 90px rgba(0,0,0,.55); }
+  main[data-canvas-root] { position:relative; z-index:2; width:880px; max-width:100%; min-height:100vh; margin:0 auto; padding:28px 34px 70px; overflow:hidden; background:rgba(8,8,8,.78); backdrop-filter:blur(10px) saturate(.72); -webkit-backdrop-filter:blur(10px) saturate(.72); border-left:1px solid rgba(255,255,255,.1); border-right:1px solid rgba(255,255,255,.1); box-shadow:0 0 90px rgba(0,0,0,.55); }
 
   /* 顶栏 */
   .topbar { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line);
@@ -104,7 +104,7 @@
   .closing .ni { font-family:"Noto Serif SC",serif; font-size:240px; font-weight:300; line-height:1; color:#b8323c;
     text-shadow:0 0 42px rgba(184,50,60,.14); }
 
-  footer { height:30px; }
+  footer { position:relative; height:260px; }
 
   @media (max-width:640px) {
     main[data-canvas-root] { padding:20px 18px 50px; }
@@ -116,8 +116,9 @@
     .float-word.mono { font-size:14px; }
     .w07.symbol-img { width:104px; }
     .w08.symbol-img { width:82px; }
-    .flower-top { width:230px; top:-20px; left:-12px; }
-    .flower-bottom { width:210px; bottom:-20px; right:-8px; }
+    .flower-top { width:170px; top:42px; left:12px; }
+    .flower-bottom { width:160px; bottom:24px; right:12px; }
+    footer { height:190px; }
     .w01,.w04,.w06,.w10 { grid-column:1/12; }
     .p01,.p10 { grid-column:1/13; }
     .p02,.p04,.p08,.p11 { grid-column:1/8; }
@@ -134,11 +135,11 @@
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="glass" aria-hidden="true"></div>
-<img class="corner-flower flower-top" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CsGrbAe7Toui9ExjIsMcz1Xlnte" alt="">
-<img class="corner-flower flower-bottom" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hk09bjHRcoZqAqxhURbcakGjn5b" alt="">
 <div class="rain-texture" aria-hidden="true"></div>
 <canvas id="rain" aria-hidden="true"></canvas>
 <main data-canvas-root>
+
+  <img class="stage-flower flower-top" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CsGrbAe7Toui9ExjIsMcz1Xlnte" alt="">
 
   <nav class="topbar">
     <span>NOT FOUND</span>
@@ -206,7 +207,9 @@
     <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNoHbHeIMotpgKxTUd7ckChJnbc" alt="">
   </div>
 
-  <footer></footer>
+  <footer>
+    <img class="stage-flower flower-bottom" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hk09bjHRcoZqAqxhURbcakGjn5b" alt="">
+  </footer>
 </main>
 
 <script>
