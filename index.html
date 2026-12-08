@@ -101,14 +101,14 @@
   /* 新增图嵌回旧图右侧留白，允许轻微压边 */
   .new-pick { position:relative; z-index:1; }
   .new-pick img { width:100%; filter:grayscale(1) contrast(1.06); }
-  .n01 { grid-column:7/12; margin-top:-118px; margin-left:auto; width:78%; --r:2.8deg; }
+  .n01 { grid-column:5/10; margin-top:28px; width:68%; --r:2.8deg; }
   .n02 { grid-column:5/10; margin-top:-126px; width:72%; --r:-3.3deg; }
   .n03 { grid-column:7/12; margin-top:-104px; margin-left:auto; width:80%; --r:1.8deg; }
-  .n04 { grid-column:7/11; margin-top:-96px; width:56%; --r:-1.5deg; }
+  .n04 { grid-column:1/8; margin-top:-34px; width:76%; --r:-1.5deg; }
 
   .thread-svg { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:visible; }
   .thread-svg .thread-group { animation:threadSway 3.4s ease-in-out infinite; }
-  .thread-svg path { fill:none; stroke:rgba(184,50,60,.38); stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round; }
+  .thread-svg path { fill:none; stroke:rgba(184,50,60,.32); stroke-width:.95; stroke-linecap:round; stroke-linejoin:round; }
   @keyframes threadSway { 0%,100% { transform:translate(0,0); } 50% { transform:translate(1.2px,-1px); } }
 
   /* 花体诗句留白区 */
@@ -147,7 +147,7 @@
     .n01 { grid-column:6/13; margin-top:-236px; width:86%; }
     .n02 { grid-column:6/13; margin-top:-214px; width:82%; }
     .n03 { grid-column:6/13; margin-top:-188px; width:84%; }
-    .n04 { grid-column:6/13; margin-top:-120px; width:70%; }
+    .n04 { grid-column:1/8; margin-top:-30px; width:72%; }
     .poem { font-size:25px; line-height:1.9; }
     .w01,.w04,.w06,.w10 { grid-column:1/12; }
     .p01,.p10 { grid-column:1/13; }
@@ -426,11 +426,22 @@
     svg.setAttribute('width', board.scrollWidth);
     svg.setAttribute('height', board.scrollHeight);
     svg.setAttribute('viewBox', `0 0 ${board.scrollWidth} ${board.scrollHeight}`);
-    svg.querySelector('.thread-path').setAttribute('d', `M ${a.x} ${a.y} L ${c.x} ${c.y} L ${d.x} ${d.y}`);
+    const mx = (a.x + c.x) / 2;
+    const my = (a.y + c.y) / 2;
+    const loopX = mx - 96;
+    const threadPath = `M ${a.x} ${a.y}
+      C ${a.x - 88} ${a.y + 34}, ${loopX - 18} ${my - 68}, ${loopX} ${my}
+      C ${loopX + 18} ${my + 68}, ${c.x - 86} ${c.y - 30}, ${c.x} ${c.y}
+      C ${c.x + 72} ${c.y - 52}, ${d.x - 118} ${d.y - 68}, ${d.x - 30} ${d.y}
+      C ${d.x + 12} ${d.y}, ${d.x} ${d.y - 24}, ${d.x} ${d.y}`;
+    svg.querySelector('.thread-path').setAttribute('d', threadPath);
   }
   drawThread();
+  window.addEventListener('load', drawThread);
   window.addEventListener('resize', drawThread);
   setTimeout(drawThread, 300);
+  setTimeout(drawThread, 900);
+  setTimeout(drawThread, 1500);
 </script>
 </body>
 </html>
