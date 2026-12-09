@@ -478,6 +478,17 @@
     }
   }
 
+  function resetLocalGate() {
+    localStorage.removeItem(lockoutToken);
+    sessionStorage.removeItem(authToken);
+    wrongAttempts = 0;
+    const cleanUrl = new URL(location.href);
+    cleanUrl.searchParams.delete('reset-lock');
+    history.replaceState(null, '', cleanUrl.toString());
+  }
+
+  if (new URLSearchParams(location.search).has('reset-lock')) resetLocalGate();
+
   buildLockoutPattern();
 
   if (localStorage.getItem(lockoutToken) === '1') {
