@@ -662,6 +662,10 @@
     musicPlayer.play().catch(() => {});
   }
 
+  function resumeMainMusicOnGesture() {
+    if (musicPlayer && musicPlayer.paused) musicPlayer.play().catch(() => {});
+  }
+
   function unlockSite() {
     sessionStorage.setItem(authToken, '1');
     finalChance = false;
@@ -672,6 +676,8 @@
     authLockout.classList.remove('active');
     document.body.classList.remove('locked');
     tryAutoplayMusic();
+    window.addEventListener('pointerdown', resumeMainMusicOnGesture);
+    window.addEventListener('keydown', resumeMainMusicOnGesture);
   }
 
   function resetAttemptStage() {
