@@ -486,23 +486,22 @@
 
   function renderJoke(stage) {
     const mobile = window.innerWidth < 640;
-    const cols = mobile ? 2 : 4;
     const rows = mobile ? 12 : 14;
     const stages = mobile ? [
-      { font:15, gap:10, pad:'10px 12px', radius:16 },
-      { font:13, gap:8, pad:'8px 10px', radius:14 },
-      { font:12, gap:7, pad:'7px 9px', radius:13 },
-      { font:11, gap:6, pad:'6px 8px', radius:12 }
+      { cols:2, font:15, gap:10, pad:'10px 12px', radius:16 },
+      { cols:2, font:14, gap:8, pad:'8px 10px', radius:14 },
+      { cols:2, font:12, gap:7, pad:'7px 9px', radius:13 },
+      { cols:3, font:11, gap:6, pad:'6px 8px', radius:12 }
     ] : [
-      { font:18, gap:14, pad:'16px 18px', radius:18 },
-      { font:15, gap:10, pad:'12px 14px', radius:16 },
-      { font:13, gap:8, pad:'10px 12px', radius:14 },
-      { font:12, gap:6, pad:'8px 10px', radius:12 }
+      { cols:3, font:18, gap:14, pad:'16px 18px', radius:18 },
+      { cols:4, font:15, gap:10, pad:'12px 14px', radius:16 },
+      { cols:5, font:13, gap:8, pad:'10px 12px', radius:14 },
+      { cols:6, font:11, gap:6, pad:'8px 10px', radius:12 }
     ];
     const s = stages[Math.max(0, Math.min(stage, stages.length - 1))];
     let cards = '';
-    for (let i = 0; i < cols * rows; i++) cards += `<div class="joke-card">${jokeMessage}</div>`;
-    const block = `<div class="joke-block" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr);gap:${s.gap}px;padding:${s.pad};--joke-font:${s.font}px;--joke-pad:${s.pad};--joke-radius:${s.radius}px">${cards}</div>`;
+    for (let i = 0; i < s.cols * rows; i++) cards += `<div class="joke-card">${jokeMessage}</div>`;
+    const block = `<div class="joke-block" style="grid-template-columns:repeat(${s.cols},1fr);grid-template-rows:repeat(${rows},1fr);gap:${s.gap}px;padding:${s.pad};--joke-font:${s.font}px;--joke-pad:${s.pad};--joke-radius:${s.radius}px">${cards}</div>`;
     authJoke.innerHTML = `<div class="joke-track">${block}${block}</div>`;
   }
 
