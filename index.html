@@ -195,9 +195,9 @@
   .auth-gate.shake { animation:auth-screen-shake .42s ease; }
   .auth-joke { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
   .joke-track { position:absolute; left:0; top:0; width:100%; height:200%; animation:joke-rise 18s linear infinite; }
-  .joke-block { position:relative; height:50%; display:grid; gap:16px; padding:24px; }
-  .joke-block + .joke-block { position:absolute; top:100%; left:0; width:100%; height:50%; }
-  .joke-card { display:flex; align-items:center; justify-content:center; min-height:0; border:1px solid rgba(184,50,60,.55); border-radius:16px; background:rgba(10,8,9,.86); box-shadow:0 10px 28px rgba(0,0,0,.35); padding:10px 12px; color:#b8323c; font-family:"Noto Serif SC",serif; font-size:15px; line-height:1.4; white-space:nowrap; text-align:center; }
+  .joke-block { position:relative; height:50%; display:grid; gap:10px; padding:14px; }
+  .joke-block + .joke-block { position:absolute; top:50%; left:0; width:100%; height:50%; }
+  .joke-card { display:flex; align-items:center; justify-content:center; min-height:0; border:1px solid rgba(184,50,60,.55); border-radius:var(--joke-radius,16px); background:rgba(10,8,9,.86); box-shadow:0 10px 28px rgba(0,0,0,.35); padding:var(--joke-pad,10px 12px); color:#b8323c; font-family:"Noto Serif SC",serif; font-size:var(--joke-font,15px); line-height:1.4; white-space:nowrap; text-align:center; }
   .auth-dialog { position:fixed; inset:0; z-index:102; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.88); }
   .auth-dialog[hidden] { display:none; }
   .dialog-card { width:min(420px,100%); padding:34px 28px; border:1px solid rgba(184,50,60,.35); border-radius:24px; background:rgba(10,8,9,.92); box-shadow:0 24px 60px rgba(0,0,0,.5); text-align:center; }
@@ -280,8 +280,7 @@
     .vital-clock { font-size:44px; padding:18px 26px; border-radius:24px; }
     .love-float { font-size:40px; }
     .closing .ni { font-size:160px; }
-    .joke-block { gap:12px; padding:14px; }
-    .joke-card { font-size:15px; padding:10px 14px; }
+    .joke-block { gap:8px; padding:10px; }
     .dialog-message { font-size:20px; }
   }
 </style>
@@ -485,13 +484,25 @@
     authDialog.hidden = false;
   }
 
-  function renderJoke(count) {
-    const colsMap = { 8:4, 16:4, 32:4, 64:4 };
-    const cols = window.innerWidth < 640 ? 2 : (colsMap[count] || 4);
-    const rows = Math.ceil(count / cols);
+  function renderJoke(stage) {
+    const mobile = window.innerWidth < 640;
+    const cols = mobile ? 2 : 4;
+    const rows = mobile ? 12 : 14;
+    const stages = mobile ? [
+      { font:15, gap:10, pad:'10px 12px', radius:16 },
+      { font:13, gap:8, pad:'8px 10px', radius:14 },
+      { font:12, gap:7, pad:'7px 9px', radius:13 },
+      { font:11, gap:6, pad:'6px 8px', radius:12 }
+    ] : [
+      { font:18, gap:14, pad:'16px 18px', radius:18 },
+      { font:15, gap:10, pad:'12px 14px', radius:16 },
+      { font:13, gap:8, pad:'10px 12px', radius:14 },
+      { font:12, gap:6, pad:'8px 10px', radius:12 }
+    ];
+    const s = stages[Math.max(0, Math.min(stage, stages.length - 1))];
     let cards = '';
-    for (let i = 0; i < count; i++) cards += `<div class="joke-card">${jokeMessage}</div>`;
-    const block = `<div class="joke-block" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${cards}</div>`;
+    for (let i = 0; i < cols * rows; i++) cards += `<div class="joke-card">${jokeMessage}</div>`;
+    const block = `<div class="joke-block" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr);gap:${s.gap}px;padding:${s.pad};--joke-font:${s.font}px;--joke-pad:${s.pad};--joke-radius:${s.radius}px">${cards}</div>`;
     authJoke.innerHTML = `<div class="joke-track">${block}${block}</div>`;
   }
 
@@ -573,9 +584,9 @@
 
     wrongAttempts += 1;
     if (wrongAttempts === 1) {
-      showDialog(jokeMessage, [{ label:'…', action:() => { hideDialog(); renderJoke(8); } }]);
+      showDialog(jokeMessage, [{ label:'…', action:() => { hideDialog(); renderJoke(0); } }]);
     } else if (wrongAttempts <= 4) {
-      renderJoke([16, 32, 64][wrongAttempts - 2]);
+      renderJoke(wrongAttempts - 1);
     } else {
       askFate();
     }
