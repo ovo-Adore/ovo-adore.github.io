@@ -552,7 +552,6 @@
 
   function showLockout() {
     sessionStorage.setItem(lockoutToken, '1');
-    stopGateAudio();
     authJoke.innerHTML = '';
     hideDialog();
     authGate.classList.add('hidden');
@@ -588,7 +587,6 @@
     wrongAttempts = 0;
     finalChance = false;
     farewellStep = 0;
-    stopGateAudio();
     authJoke.innerHTML = '';
     hideDialog();
     authError.textContent = '';
