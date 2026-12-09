@@ -440,13 +440,14 @@
   const lockoutTrack = document.getElementById('lockoutTrack');
   const authToken = 'only_gate_unlocked';
   const lockoutToken = 'only_gate_locked_out';
-  const expectedPassword = [25105, 24680, 20320].map((code) => String.fromCharCode(code)).join('');
+  const expectedPassword = '......';
+  const lockoutPhrase = [25105, 24680, 20320].map((code) => String.fromCharCode(code)).join('');
   const lovePhrase = [25105, 29233, 20320].map((code) => String.fromCharCode(code)).join('');
   let wrongAttempts = 0;
   let finalChance = false;
 
   function buildLockoutPattern() {
-    const row = expectedPassword + ' ';
+    const row = lockoutPhrase + ' ';
     let rows = '';
     for (let i = 0; i < 16; i++) rows += `<div class="lockout-row">${row.repeat(14)}</div>`;
     lockoutTrack.innerHTML = `<div class="lockout-block">${rows}</div><div class="lockout-block">${rows}</div>`;
