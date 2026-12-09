@@ -8,6 +8,9 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width:100%; min-height:100%; background:#111; color: #ececec; font-family: "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body, main, p, span, div, img, video, canvas { -webkit-user-select:none; -moz-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  img, video { -webkit-user-drag:none; user-drag:none; }
+  .auth-input { -webkit-user-select:text; user-select:text; }
   body::before { content:""; position:fixed; inset:0; z-index:0; background:linear-gradient(rgba(8,8,10,.34),rgba(8,8,10,.52)), url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jsg2bxtD8offqKxXpjKcxidnnkd") center/cover no-repeat fixed; filter:grayscale(1) brightness(.72) contrast(1.04); }
   .glass { position:fixed; inset:0; z-index:1; background:rgba(8,8,10,.2); backdrop-filter:blur(4px) saturate(.78) brightness(.92); -webkit-backdrop-filter:blur(4px) saturate(.78) brightness(.92); pointer-events:none; }
   .stage-flower { position:absolute; z-index:1; pointer-events:none; display:block; height:auto; filter:grayscale(1) contrast(1.06); opacity:.92; }
@@ -212,6 +215,11 @@
   .auth-input:focus { border-color:rgba(184,50,60,.6); }
   .auth-btn { margin-top:16px; width:100%; height:44px; border:1px solid rgba(255,255,255,.2); border-radius:16px; background:#b8323c; color:#fff; letter-spacing:.18em; cursor:pointer; }
   .auth-error { margin-top:12px; min-height:18px; color:#d97a82; font-size:12px; }
+  .anti-overlay { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:24px; background:#000; }
+  .anti-overlay[hidden] { display:none; }
+  .anti-card { width:min(420px,100%); padding:34px 28px; border:1px solid rgba(184,50,60,.35); border-radius:24px; background:rgba(10,8,9,.92); text-align:center; }
+  .anti-message { font-family:"Noto Serif SC",serif; color:#b8323c; font-size:26px; line-height:1.5; letter-spacing:.04em; }
+  .anti-btn { margin-top:24px; min-width:130px; height:42px; border:1px solid rgba(255,255,255,.22); border-radius:14px; background:#b8323c; color:#fff; letter-spacing:.12em; cursor:pointer; }
   .auth-lockout { position:fixed; inset:0; z-index:101; display:none; overflow:hidden; background:#000; }
   .auth-lockout.active { display:block; }
   .lockout-track { position:absolute; left:-25%; top:0; width:150%; transform:rotate(-8deg); animation:lockout-rise 18s linear infinite; }
@@ -300,6 +308,12 @@
   <div class="lockout-track" id="lockoutTrack"></div>
 </div>
 <div class="auth-dialog" id="authDialog" hidden></div>
+<div class="anti-overlay" id="antiScreenshot" hidden>
+  <div class="anti-card">
+    <div class="anti-message">哎呀....我没有允许你这么做</div>
+    <button class="anti-btn" id="antiClose" type="button">知道了</button>
+  </div>
+</div>
 <div class="grain" aria-hidden="true"></div>
 <div class="glass" aria-hidden="true"></div>
 <div class="rain-texture" aria-hidden="true"></div>
@@ -796,6 +810,33 @@
       loveStage.appendChild(love);
     });
   }
+</script>
+
+<script>
+  const antiOverlay = document.getElementById('antiScreenshot');
+  const antiClose = document.getElementById('antiClose');
+  function showAntiOverlay() { antiOverlay.hidden = false; }
+  antiClose.addEventListener('click', () => { antiOverlay.hidden = true; });
+
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('dragstart', (e) => e.preventDefault());
+  document.addEventListener('selectstart', (e) => {
+    if (!e.target.closest('.auth-input')) e.preventDefault();
+  });
+  document.addEventListener('copy', (e) => e.preventDefault());
+  document.addEventListener('cut', (e) => e.preventDefault());
+  document.querySelectorAll('img, video').forEach((el) => { el.draggable = false; });
+
+  function antiKeyGuard(e) {
+    if (e.code === 'PrintScreen' || e.key === 'PrintScreen') showAntiOverlay();
+    if (e.ctrlKey || e.metaKey) {
+      const k = (e.key || '').toLowerCase();
+      if (['c', 'x', 's', 'p', 'u'].includes(k) && !e.target.closest('.auth-input')) e.preventDefault();
+    }
+    if (e.key === 'F12') e.preventDefault();
+  }
+  document.addEventListener('keydown', antiKeyGuard);
+  document.addEventListener('keyup', antiKeyGuard);
 </script>
 
 <script>
