@@ -190,17 +190,27 @@
   @keyframes love-rise { 0%,52% { opacity:0; transform:translate(var(--dx,0px),var(--dy,20px)) scale(.92); color:var(--c,#b8323c); } 64% { opacity:.92; } 82% { color:var(--fade,#d97a82); opacity:.42; } 100% { opacity:0; transform:translate(calc(var(--dx,0px) * -1),calc(var(--dy,-24px) * -1)) scale(1.04); color:rgba(184,50,60,.1); } }
 
   body.locked main { visibility:hidden; }
-  .auth-gate { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(7,7,9,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .auth-gate { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(7,7,9,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); overflow:hidden; }
   .auth-gate.hidden { display:none; }
-  .auth-card { width:min(360px,100%); padding:34px 28px; border:1px solid rgba(255,255,255,.18); border-radius:28px; background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(184,50,60,.08)); box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16); text-align:center; }
+  .auth-gate.shake { animation:auth-screen-shake .42s ease; }
+  .auth-wrath { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .auth-wrath-word { position:absolute; left:50%; top:50%; margin:0; font-family:"Noto Serif SC",serif; font-size:240px; font-weight:700; line-height:1; color:#b8323c; white-space:nowrap; text-shadow:0 0 34px rgba(184,50,60,.22); transform:translate(-50%,-50%) rotate(-18deg); }
+  .auth-wrath-word.pop { animation:wrath-pop .28s ease; }
+  .auth-card { position:relative; z-index:1; width:min(360px,100%); padding:34px 28px; border:1px solid rgba(255,255,255,.18); border-radius:28px; background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(184,50,60,.08)); box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16); text-align:center; }
+  .auth-card.hide-stage { display:none; }
   .auth-title { font-family:"Noto Serif SC",serif; font-size:28px; letter-spacing:.18em; margin-bottom:8px; color:var(--ink); }
   .auth-sub { font-size:12px; color:var(--dim); letter-spacing:.08em; margin-bottom:24px; }
   .auth-input { width:100%; height:46px; padding:0 16px; border:1px solid rgba(255,255,255,.22); border-radius:16px; background:rgba(255,255,255,.06); color:var(--ink); font-family:"JetBrains Mono",monospace; font-size:16px; outline:none; }
   .auth-input:focus { border-color:rgba(184,50,60,.6); }
   .auth-btn { margin-top:16px; width:100%; height:44px; border:1px solid rgba(255,255,255,.2); border-radius:16px; background:#b8323c; color:#fff; letter-spacing:.18em; cursor:pointer; }
   .auth-error { margin-top:12px; min-height:18px; color:#d97a82; font-size:12px; }
-  .auth-card.shake { animation:auth-shake .36s ease; }
-  @keyframes auth-shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-8px); } 50% { transform:translateX(8px); } 75% { transform:translateX(-4px); } }
+  .auth-lockout { position:fixed; inset:0; z-index:101; display:none; overflow:hidden; background:#000; }
+  .auth-lockout.active { display:block; }
+  .lockout-track { position:absolute; left:-25%; top:0; width:150%; transform:rotate(-8deg); animation:lockout-rise 18s linear infinite; }
+  .lockout-row { white-space:nowrap; font-family:"Noto Serif SC",serif; font-weight:700; color:#b8323c; font-size:clamp(44px,7vw,82px); line-height:1.25; letter-spacing:.08em; }
+  @keyframes auth-screen-shake { 0%,100% { transform:translate(0,0); } 20% { transform:translate(-12px,4px); } 40% { transform:translate(10px,-5px); } 60% { transform:translate(-8px,-3px); } 80% { transform:translate(6px,3px); } }
+  @keyframes wrath-pop { 0% { opacity:0; transform:translate(-50%,-50%) rotate(var(--rot,-18deg)) scale(.72); } 100% { opacity:1; transform:translate(-50%,-50%) rotate(var(--rot,-18deg)) scale(1); } }
+  @keyframes lockout-rise { from { transform:translateY(0) rotate(-8deg); } to { transform:translateY(-50%) rotate(-8deg); } }
 
   footer { position:relative; height:260px; }
 
@@ -262,11 +272,13 @@
     .vital-clock { font-size:44px; padding:18px 26px; border-radius:24px; }
     .love-float { font-size:40px; }
     .closing .ni { font-size:160px; }
+    .auth-wrath-word { font-size:160px; }
   }
 </style>
 </head>
 <body class="locked">
 <div class="auth-gate" id="authGate">
+  <div class="auth-wrath" id="authWrath" aria-hidden="true"></div>
   <form class="auth-card" id="authForm">
     <div class="auth-title">Only</div>
     <div class="auth-sub">enter the password</div>
@@ -274,6 +286,9 @@
     <button class="auth-btn" type="submit">进入</button>
     <div class="auth-error" id="authError" aria-live="polite"></div>
   </form>
+</div>
+<div class="auth-lockout" id="authLockout" aria-hidden="true">
+  <div class="lockout-track" id="lockoutTrack"></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
 <div class="glass" aria-hidden="true"></div>
@@ -411,28 +426,86 @@
   const authForm = document.getElementById('authForm');
   const authInput = document.getElementById('authInput');
   const authError = document.getElementById('authError');
+  const authWrath = document.getElementById('authWrath');
+  const authLockout = document.getElementById('authLockout');
+  const lockoutTrack = document.getElementById('lockoutTrack');
   const authToken = 'only_gate_unlocked';
+  const lockoutToken = 'only_gate_locked_out';
   const expectedPassword = [25105, 24680, 20320].map((code) => String.fromCharCode(code)).join('');
+  let wrongAttempts = 0;
+
+  const wrathSlots = [
+    { left:50, top:50, rotate:-18 },
+    { left:34, top:45, rotate:-15 }, { left:67, top:55, rotate:-12 },
+    { left:28, top:32, rotate:-14 }, { left:63, top:30, rotate:-10 }, { left:30, top:67, rotate:-20 }, { left:68, top:65, rotate:-14 },
+    { left:20, top:20, rotate:-12 }, { left:50, top:17, rotate:-16 }, { left:79, top:25, rotate:-10 }, { left:18, top:50, rotate:-18 }, { left:80, top:50, rotate:-14 }, { left:24, top:77, rotate:-10 }, { left:58, top:79, rotate:-16 }, { left:78, top:73, rotate:-12 }
+  ];
+
+  function buildLockoutPattern() {
+    const row = expectedPassword + ' ';
+    let rows = '';
+    for (let i = 0; i < 16; i++) rows += `<div class="lockout-row">${row.repeat(14)}</div>`;
+    lockoutTrack.innerHTML = `<div class="lockout-block">${rows}</div><div class="lockout-block">${rows}</div>`;
+  }
+
+  function showLockout() {
+    localStorage.setItem(lockoutToken, '1');
+    authWrath.innerHTML = '';
+    authGate.classList.add('hidden');
+    authLockout.classList.add('active');
+    document.body.classList.add('locked');
+  }
 
   function unlockSite() {
     sessionStorage.setItem(authToken, '1');
     authGate.classList.add('hidden');
+    authLockout.classList.remove('active');
     document.body.classList.remove('locked');
   }
 
-  if (sessionStorage.getItem(authToken) === '1') unlockSite();
+  function renderWrath(count) {
+    authWrath.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const slot = wrathSlots[i];
+      const word = document.createElement('p');
+      word.className = 'auth-wrath-word pop';
+      word.textContent = expectedPassword;
+      word.style.left = `${slot.left}%`;
+      word.style.top = `${slot.top}%`;
+      word.style.setProperty('--rot', `${slot.rotate}deg`);
+      word.style.transform = `translate(-50%,-50%) rotate(${slot.rotate}deg)`;
+      authWrath.appendChild(word);
+    }
+  }
+
+  buildLockoutPattern();
+
+  if (localStorage.getItem(lockoutToken) === '1') {
+    showLockout();
+  } else if (sessionStorage.getItem(authToken) === '1') {
+    unlockSite();
+  }
 
   authForm.addEventListener('submit', (event) => {
     event.preventDefault();
     if (authInput.value.trim() === expectedPassword) {
       unlockSite();
-    } else {
-      authError.textContent = '密码不对';
-      authForm.classList.remove('shake');
-      void authForm.offsetWidth;
-      authForm.classList.add('shake');
-      authInput.select();
+      return;
     }
+
+    wrongAttempts += 1;
+    if (wrongAttempts >= 5) {
+      showLockout();
+      return;
+    }
+
+    const wrathCounts = [1, 2, 4, 8];
+    renderWrath(wrathCounts[wrongAttempts - 1]);
+    authError.textContent = '密码不对';
+    authGate.classList.remove('shake');
+    void authGate.offsetWidth;
+    authGate.classList.add('shake');
+    authInput.select();
   });
 </script>
 
