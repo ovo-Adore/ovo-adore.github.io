@@ -340,9 +340,6 @@
     <audio id="musicPlayer" class="nc-player" preload="auto" controlsList="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback
       src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G0vwb6UFeogMj3xconhcuXoenkh"
       title="Broken 4 What - AeR313"></audio>
-    <audio id="gatePlayer" class="nc-player" preload="auto" loop controlsList="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback
-      src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IrOvb8o2dovQEfxftiNcscfSnJd"
-      title="Gate theme"></audio>
   </section>
 
   <section class="board">
@@ -458,13 +455,11 @@
   const authLockout = document.getElementById('authLockout');
   const lockoutTrack = document.getElementById('lockoutTrack');
   const musicPlayer = document.getElementById('musicPlayer');
-  const gatePlayer = document.getElementById('gatePlayer');
-  [musicPlayer, gatePlayer].forEach((player) => {
-    if (!player) return;
-    player.removeAttribute('controls');
-    player.addEventListener('contextmenu', (e) => e.preventDefault());
-    player.addEventListener('dragstart', (e) => e.preventDefault());
-  });
+  if (musicPlayer) {
+    musicPlayer.removeAttribute('controls');
+    musicPlayer.addEventListener('contextmenu', (e) => e.preventDefault());
+    musicPlayer.addEventListener('dragstart', (e) => e.preventDefault());
+  }
   const authToken = 'only_gate_unlocked';
   const lockoutToken = 'only_gate_locked_out';
   const expectedPassword = '......';
@@ -473,25 +468,6 @@
   let wrongAttempts = 0;
   let finalChance = false;
   let farewellStep = 0;
-  let gateLevel = 0;
-
-  function setGateLevel(level) {
-    gateLevel = level;
-    if (!gatePlayer) return;
-    gatePlayer.playbackRate = Math.min(1 + level * 0.03, 1.12);
-    gatePlayer.volume = Math.min(0.72 + level * 0.08, 1);
-  }
-
-  function startGateAudio() {
-    if (!gatePlayer) return;
-    gatePlayer.volume = Math.min(0.72 + gateLevel * 0.08, 1);
-    gatePlayer.play().catch(() => {});
-  }
-
-  function stopGateAudio() {
-    if (!gatePlayer) return;
-    gatePlayer.pause();
-  }
 
   function buildLockoutPattern() {
     const row = lockoutPhrase + ' ';
@@ -574,7 +550,6 @@
     finalChance = false;
     farewellStep = 0;
     wrongAttempts = 0;
-    stopGateAudio();
     authGate.classList.add('hidden');
     authLockout.classList.remove('active');
     document.body.classList.remove('locked');
@@ -624,7 +599,6 @@
     wrongAttempts = 0;
     finalChance = false;
     farewellStep = 0;
-    stopGateAudio();
     const cleanUrl = new URL(location.href);
     cleanUrl.searchParams.delete('reset-lock');
     history.replaceState(null, '', cleanUrl.toString());
@@ -659,11 +633,8 @@
 
     wrongAttempts += 1;
     if (wrongAttempts === 1) {
-      startGateAudio();
-      setGateLevel(1);
       showDialog(jokeMessage, [{ label:'…', action:() => { hideDialog(); renderJoke(0); } }]);
     } else if (wrongAttempts <= 4) {
-      setGateLevel(wrongAttempts);
       renderJoke(wrongAttempts - 1);
     } else {
       askFate();
@@ -675,9 +646,6 @@
     authGate.classList.add('shake');
     authInput.select();
   });
-
-  authGate.addEventListener('pointerdown', startGateAudio);
-  authInput.addEventListener('keydown', startGateAudio);
 </script>
 
 <script>
