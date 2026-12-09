@@ -337,9 +337,9 @@
   </section>
 
   <section class="music reveal">
-    <iframe class="nc-player" id="musicPlayer" frameborder="0" border="0" marginwidth="0" marginheight="0"
-      src="https://music.163.com/outchain/player?type=2&id=3347968211&auto=0&height=66"
-      allow="autoplay" title="Broken 4 What - AeR313"></iframe>
+    <audio id="musicPlayer" class="nc-player" controls preload="auto"
+      src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G0vwb6UFeogMj3xconhcuXoenkh"
+      title="Broken 4 What - AeR313"></audio>
   </section>
 
   <section class="board">
@@ -455,7 +455,6 @@
   const authLockout = document.getElementById('authLockout');
   const lockoutTrack = document.getElementById('lockoutTrack');
   const musicPlayer = document.getElementById('musicPlayer');
-  const musicBaseSrc = 'https://music.163.com/outchain/player?type=2&id=3347968211&height=66';
   const authToken = 'only_gate_unlocked';
   const lockoutToken = 'only_gate_locked_out';
   const expectedPassword = '......';
@@ -533,7 +532,8 @@
 
   function tryAutoplayMusic() {
     if (!musicPlayer) return;
-    musicPlayer.src = `${musicBaseSrc}&auto=1`;
+    musicPlayer.volume = 1;
+    musicPlayer.play().catch(() => {});
   }
 
   function unlockSite() {
