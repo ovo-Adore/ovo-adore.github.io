@@ -193,9 +193,12 @@
   .auth-gate { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(7,7,9,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); overflow:hidden; }
   .auth-gate.hidden { display:none; }
   .auth-gate.shake { animation:auth-screen-shake .42s ease; }
-  .auth-love { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
-  .auth-love-word { position:absolute; left:50%; top:50%; margin:0; font-family:"Noto Serif SC",serif; font-size:60px; font-weight:300; line-height:1; letter-spacing:-.04em; color:#b8323c; white-space:nowrap; text-shadow:0 0 16px rgba(184,50,60,.18); transform:translate(-50%,-50%) rotate(-18deg); }
-  .auth-love-word.pop { animation:love-pop .28s ease; }
+  .auth-joke { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .joke-track { position:absolute; left:-10%; top:0; width:120%; height:200%; transform:rotate(-8deg); animation:joke-rise 18s linear infinite; }
+  .joke-block { position:relative; height:50%; display:flex; flex-direction:column; justify-content:center; gap:22px; padding:24px 34px; }
+  .joke-block + .joke-block { position:absolute; top:100%; left:0; width:100%; }
+  .joke-row { display:flex; justify-content:center; flex-wrap:wrap; gap:22px; }
+  .joke-card { border:1px solid rgba(184,50,60,.55); border-radius:16px; background:rgba(10,8,9,.86); box-shadow:0 10px 28px rgba(0,0,0,.35); padding:14px 20px; color:#b8323c; font-family:"Noto Serif SC",serif; font-size:18px; line-height:1.4; white-space:nowrap; }
   .auth-dialog { position:fixed; inset:0; z-index:102; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.88); }
   .auth-dialog[hidden] { display:none; }
   .dialog-card { width:min(420px,100%); padding:34px 28px; border:1px solid rgba(184,50,60,.35); border-radius:24px; background:rgba(10,8,9,.92); box-shadow:0 24px 60px rgba(0,0,0,.5); text-align:center; }
@@ -215,7 +218,7 @@
   .lockout-track { position:absolute; left:-25%; top:0; width:150%; transform:rotate(-8deg); animation:lockout-rise 18s linear infinite; }
   .lockout-row { white-space:nowrap; font-family:"Noto Serif SC",serif; font-weight:700; color:#b8323c; font-size:clamp(44px,7vw,82px); line-height:1.25; letter-spacing:.08em; }
   @keyframes auth-screen-shake { 0%,100% { transform:translate(0,0); } 20% { transform:translate(-12px,4px); } 40% { transform:translate(10px,-5px); } 60% { transform:translate(-8px,-3px); } 80% { transform:translate(6px,3px); } }
-  @keyframes love-pop { 0% { opacity:0; transform:translate(-50%,-50%) rotate(var(--rot,-18deg)) scale(.72); } 100% { opacity:1; transform:translate(-50%,-50%) rotate(var(--rot,-18deg)) scale(1); } }
+  @keyframes joke-rise { from { transform:translateY(0) rotate(-8deg); } to { transform:translateY(-50%) rotate(-8deg); } }
   @keyframes lockout-rise { from { transform:translateY(0) rotate(-8deg); } to { transform:translateY(-50%) rotate(-8deg); } }
 
   footer { position:relative; height:260px; }
@@ -278,14 +281,16 @@
     .vital-clock { font-size:44px; padding:18px 26px; border-radius:24px; }
     .love-float { font-size:40px; }
     .closing .ni { font-size:160px; }
-    .auth-love-word { font-size:40px; }
+    .joke-block { gap:14px; padding:16px; }
+    .joke-row { gap:14px; }
+    .joke-card { font-size:15px; padding:10px 14px; }
     .dialog-message { font-size:20px; }
   }
 </style>
 </head>
 <body class="locked">
 <div class="auth-gate" id="authGate">
-  <div class="auth-love" id="authLove" aria-hidden="true"></div>
+  <div class="auth-joke" id="authJoke" aria-hidden="true"></div>
   <form class="auth-card" id="authForm">
     <div class="auth-title">Only</div>
     <div class="auth-sub">enter the password</div>
@@ -434,7 +439,7 @@
   const authForm = document.getElementById('authForm');
   const authInput = document.getElementById('authInput');
   const authError = document.getElementById('authError');
-  const authLove = document.getElementById('authLove');
+  const authJoke = document.getElementById('authJoke');
   const authDialog = document.getElementById('authDialog');
   const authLockout = document.getElementById('authLockout');
   const lockoutTrack = document.getElementById('lockoutTrack');
@@ -442,7 +447,7 @@
   const lockoutToken = 'only_gate_locked_out';
   const expectedPassword = '......';
   const lockoutPhrase = [25105, 24680, 20320].map((code) => String.fromCharCode(code)).join('');
-  const lovePhrase = [25105, 29233, 20320].map((code) => String.fromCharCode(code)).join('');
+  const jokeMessage = 'Are u kidding me？';
   let wrongAttempts = 0;
   let finalChance = false;
 
@@ -482,50 +487,25 @@
     authDialog.hidden = false;
   }
 
-  function loveSlots(count) {
-    const angles = [-16, 12, -8, 18, -22, 9, -13, 15, -6, 20, -18, 11, -10, 16, -14, 7];
-    if (count === 1) return [{ left:50, top:50, rotate:angles[0] }];
-    if (count === 2) return [
-      { left:32, top:50, rotate:angles[1] },
-      { left:68, top:50, rotate:angles[2] }
-    ];
-    if (count === 4) return [
-      [25,25], [75,25], [25,75], [75,75]
-    ].map(([left, top], index) => ({ left, top, rotate:angles[index] }));
-    if (count === 8) return [
-      [20,22], [50,18], [80,22], [20,50], [80,50], [20,78], [50,82], [80,78]
-    ].map(([left, top], index) => ({ left, top, rotate:angles[index] }));
-
-    const slots = [];
-    for (let row = 0; row < 4; row++) {
-      for (let col = 0; col < 4; col++) {
-        slots.push({
-          left:(col + 0.5) * 25,
-          top:(row + 0.5) * 25,
-          rotate:angles[(row * 4 + col) % angles.length]
-        });
+  function renderJoke(count) {
+    const cols = count === 1 ? 1 : count === 4 ? 2 : 4;
+    const rows = Math.ceil(count / cols);
+    const rowHtml = [];
+    for (let row = 0; row < rows; row++) {
+      const cards = [];
+      for (let col = 0; col < cols; col++) {
+        const index = row * cols + col;
+        if (index < count) cards.push(`<div class="joke-card">${jokeMessage}</div>`);
       }
+      rowHtml.push(`<div class="joke-row">${cards.join('')}</div>`);
     }
-    return slots;
-  }
-
-  function renderLove(count) {
-    authLove.innerHTML = '';
-    loveSlots(count).forEach((slot) => {
-      const word = document.createElement('p');
-      word.className = 'auth-love-word pop';
-      word.textContent = lovePhrase;
-      word.style.left = `${slot.left}%`;
-      word.style.top = `${slot.top}%`;
-      word.style.setProperty('--rot', `${slot.rotate}deg`);
-      word.style.transform = `translate(-50%,-50%) rotate(${slot.rotate}deg)`;
-      authLove.appendChild(word);
-    });
+    const block = rowHtml.join('');
+    authJoke.innerHTML = `<div class="joke-track"><div class="joke-block">${block}</div><div class="joke-block">${block}</div></div>`;
   }
 
   function showLockout() {
     localStorage.setItem(lockoutToken, '1');
-    authLove.innerHTML = '';
+    authJoke.innerHTML = '';
     hideDialog();
     authGate.classList.add('hidden');
     authLockout.classList.add('active');
@@ -544,7 +524,7 @@
   function resetAttemptStage() {
     wrongAttempts = 0;
     finalChance = false;
-    authLove.innerHTML = '';
+    authJoke.innerHTML = '';
     hideDialog();
     authError.textContent = '';
     authInput.value = '';
@@ -601,9 +581,9 @@
 
     wrongAttempts += 1;
     if (wrongAttempts === 1) {
-      showDialog('Are u kidding me？', [{ label:'…', action:hideDialog }]);
-    } else if (wrongAttempts <= 6) {
-      renderLove(Math.pow(2, wrongAttempts - 2));
+      showDialog(jokeMessage, [{ label:'…', action:() => { hideDialog(); renderJoke(1); } }]);
+    } else if (wrongAttempts <= 4) {
+      renderJoke([4, 8, 16][wrongAttempts - 2]);
     } else {
       askFate();
     }
