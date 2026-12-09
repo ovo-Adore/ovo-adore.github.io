@@ -447,6 +447,7 @@
   const jokeMessage = 'Are u kidding me？';
   let wrongAttempts = 0;
   let finalChance = false;
+  let farewellStep = 0;
 
   function buildLockoutPattern() {
     const row = lockoutPhrase + ' ';
@@ -517,6 +518,7 @@
   function unlockSite() {
     sessionStorage.setItem(authToken, '1');
     finalChance = false;
+    farewellStep = 0;
     wrongAttempts = 0;
     authGate.classList.add('hidden');
     authLockout.classList.remove('active');
@@ -526,6 +528,7 @@
   function resetAttemptStage() {
     wrongAttempts = 0;
     finalChance = false;
+    farewellStep = 0;
     authJoke.innerHTML = '';
     hideDialog();
     authError.textContent = '';
@@ -541,6 +544,14 @@
     showDialog('好吧，最后一次机会...', [{ label:'继续', action:hideDialog }]);
   }
 
+  function showFarewellApologies() {
+    showDialog('滚出去', [
+      { label:'A. 对不起', action:showLockout },
+      { label:'B. 对不起', action:showLockout },
+      { label:'C. 对不起', action:showLockout }
+    ]);
+  }
+
   function askFate() {
     resetAttemptStage();
     showDialog('你想知道什么...？', [
@@ -554,6 +565,7 @@
     sessionStorage.removeItem(authToken);
     wrongAttempts = 0;
     finalChance = false;
+    farewellStep = 0;
     const cleanUrl = new URL(location.href);
     cleanUrl.searchParams.delete('reset-lock');
     history.replaceState(null, '', cleanUrl.toString());
@@ -577,7 +589,12 @@
     }
 
     if (finalChance) {
-      showLockout();
+      if (farewellStep === 0) {
+        farewellStep = 1;
+        showDialog('……', [{ label:'继续', action:showFarewellApologies }]);
+      } else {
+        showLockout();
+      }
       return;
     }
 
