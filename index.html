@@ -337,7 +337,7 @@
   </section>
 
   <section class="music reveal">
-    <iframe class="nc-player" frameborder="0" border="0" marginwidth="0" marginheight="0"
+    <iframe class="nc-player" id="musicPlayer" frameborder="0" border="0" marginwidth="0" marginheight="0"
       src="https://music.163.com/outchain/player?type=2&id=3347968211&auto=0&height=66"
       allow="autoplay" title="Broken 4 What - AeR313"></iframe>
   </section>
@@ -454,6 +454,8 @@
   const authDialog = document.getElementById('authDialog');
   const authLockout = document.getElementById('authLockout');
   const lockoutTrack = document.getElementById('lockoutTrack');
+  const musicPlayer = document.getElementById('musicPlayer');
+  const musicBaseSrc = 'https://music.163.com/outchain/player?type=2&id=3347968211&height=66';
   const authToken = 'only_gate_unlocked';
   const lockoutToken = 'only_gate_locked_out';
   const expectedPassword = '......';
@@ -529,6 +531,11 @@
     document.body.classList.add('locked');
   }
 
+  function tryAutoplayMusic() {
+    if (!musicPlayer) return;
+    musicPlayer.src = `${musicBaseSrc}&auto=1`;
+  }
+
   function unlockSite() {
     sessionStorage.setItem(authToken, '1');
     finalChance = false;
@@ -537,6 +544,7 @@
     authGate.classList.add('hidden');
     authLockout.classList.remove('active');
     document.body.classList.remove('locked');
+    tryAutoplayMusic();
   }
 
   function resetAttemptStage() {
