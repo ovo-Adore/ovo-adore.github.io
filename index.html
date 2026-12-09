@@ -39,8 +39,8 @@
   .hero .float-word { position:absolute; }
 
   /* 音乐 */
-  .music { width:76%; margin:0 auto 80px; padding:12px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); }
-  .nc-player { display:block; width:100%; height:86px; border:0; }
+  .music { display:none; }
+  .nc-player { display:none; width:100%; height:0; border:0; pointer-events:none; }
 
   /* 统一淡入 + 方向位移 */
   .reveal { opacity:0; transform:translate(var(--fx,0px),var(--fy,42px)) rotate(var(--r,0deg)) scale(.965);
@@ -337,7 +337,7 @@
   </section>
 
   <section class="music reveal">
-    <audio id="musicPlayer" class="nc-player" controls preload="auto"
+    <audio id="musicPlayer" class="nc-player" preload="auto" controlsList="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback
       src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G0vwb6UFeogMj3xconhcuXoenkh"
       title="Broken 4 What - AeR313"></audio>
   </section>
@@ -455,6 +455,11 @@
   const authLockout = document.getElementById('authLockout');
   const lockoutTrack = document.getElementById('lockoutTrack');
   const musicPlayer = document.getElementById('musicPlayer');
+  if (musicPlayer) {
+    musicPlayer.removeAttribute('controls');
+    musicPlayer.addEventListener('contextmenu', (e) => e.preventDefault());
+    musicPlayer.addEventListener('dragstart', (e) => e.preventDefault());
+  }
   const authToken = 'only_gate_unlocked';
   const lockoutToken = 'only_gate_locked_out';
   const expectedPassword = '......';
