@@ -194,7 +194,7 @@
   .auth-gate.hidden { display:none; }
   .auth-gate.shake { animation:auth-screen-shake .42s ease; }
   .auth-wrath { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
-  .auth-wrath-word { position:absolute; left:50%; top:50%; margin:0; font-family:"Noto Serif SC",serif; font-size:240px; font-weight:700; line-height:1; color:#b8323c; white-space:nowrap; text-shadow:0 0 34px rgba(184,50,60,.22); transform:translate(-50%,-50%) rotate(-18deg); }
+  .auth-wrath-word { position:absolute; left:50%; top:50%; margin:0; font-family:"Noto Serif SC",serif; font-size:240px; font-weight:300; line-height:1; letter-spacing:-.05em; color:#b8323c; white-space:nowrap; text-shadow:0 0 12px rgba(184,50,60,.16); -webkit-text-stroke:0.5px rgba(184,50,60,.5); transform:translate(-50%,-50%) rotate(-18deg); }
   .auth-wrath-word.pop { animation:wrath-pop .28s ease; }
   .auth-card { position:relative; z-index:1; width:min(360px,100%); padding:34px 28px; border:1px solid rgba(255,255,255,.18); border-radius:28px; background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(184,50,60,.08)); box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16); text-align:center; }
   .auth-card.hide-stage { display:none; }
@@ -435,10 +435,10 @@
   let wrongAttempts = 0;
 
   const wrathSlots = [
-    { left:50, top:50, rotate:-18 },
-    { left:34, top:45, rotate:-15 }, { left:67, top:55, rotate:-12 },
-    { left:28, top:32, rotate:-14 }, { left:63, top:30, rotate:-10 }, { left:30, top:67, rotate:-20 }, { left:68, top:65, rotate:-14 },
-    { left:20, top:20, rotate:-12 }, { left:50, top:17, rotate:-16 }, { left:79, top:25, rotate:-10 }, { left:18, top:50, rotate:-18 }, { left:80, top:50, rotate:-14 }, { left:24, top:77, rotate:-10 }, { left:58, top:79, rotate:-16 }, { left:78, top:73, rotate:-12 }
+    { left:50, top:50, rotate:-22 },
+    { left:34, top:45, rotate:14 }, { left:67, top:55, rotate:-16 },
+    { left:28, top:32, rotate:-24 }, { left:63, top:30, rotate:10 }, { left:30, top:67, rotate:-12 }, { left:68, top:65, rotate:18 },
+    { left:20, top:20, rotate:-18 }, { left:50, top:17, rotate:22 }, { left:79, top:25, rotate:-9 }, { left:18, top:50, rotate:13 }, { left:80, top:50, rotate:-20 }, { left:24, top:77, rotate:8 }, { left:58, top:79, rotate:-15 }, { left:78, top:73, rotate:17 }
   ];
 
   function buildLockoutPattern() {
