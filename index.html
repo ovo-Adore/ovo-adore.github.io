@@ -504,7 +504,7 @@
   }
 
   function showLockout() {
-    localStorage.setItem(lockoutToken, '1');
+    sessionStorage.setItem(lockoutToken, '1');
     authJoke.innerHTML = '';
     hideDialog();
     authGate.classList.add('hidden');
@@ -548,7 +548,7 @@
   }
 
   function resetLocalGate() {
-    localStorage.removeItem(lockoutToken);
+    sessionStorage.removeItem(lockoutToken);
     sessionStorage.removeItem(authToken);
     wrongAttempts = 0;
     finalChance = false;
@@ -561,7 +561,7 @@
 
   buildLockoutPattern();
 
-  if (localStorage.getItem(lockoutToken) === '1') {
+  if (sessionStorage.getItem(lockoutToken) === '1') {
     showLockout();
   } else if (sessionStorage.getItem(authToken) === '1') {
     unlockSite();
