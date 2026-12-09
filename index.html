@@ -340,6 +340,9 @@
     <audio id="musicPlayer" class="nc-player" preload="auto" controlsList="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback
       src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G0vwb6UFeogMj3xconhcuXoenkh"
       title="Broken 4 What - AeR313"></audio>
+    <audio id="gatePlayer" class="nc-player" preload="auto" loop controlsList="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback
+      src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IrOvb8o2dovQEfxftiNcscfSnJd"
+      title="Gate theme"></audio>
   </section>
 
   <section class="board">
@@ -455,11 +458,13 @@
   const authLockout = document.getElementById('authLockout');
   const lockoutTrack = document.getElementById('lockoutTrack');
   const musicPlayer = document.getElementById('musicPlayer');
-  if (musicPlayer) {
-    musicPlayer.removeAttribute('controls');
-    musicPlayer.addEventListener('contextmenu', (e) => e.preventDefault());
-    musicPlayer.addEventListener('dragstart', (e) => e.preventDefault());
-  }
+  const gatePlayer = document.getElementById('gatePlayer');
+  [musicPlayer, gatePlayer].forEach((player) => {
+    if (!player) return;
+    player.removeAttribute('controls');
+    player.addEventListener('contextmenu', (e) => e.preventDefault());
+    player.addEventListener('dragstart', (e) => e.preventDefault());
+  });
   const authToken = 'only_gate_unlocked';
   const lockoutToken = 'only_gate_locked_out';
   const expectedPassword = '......';
@@ -468,125 +473,24 @@
   let wrongAttempts = 0;
   let finalChance = false;
   let farewellStep = 0;
-  let gateAudio = null;
   let gateLevel = 0;
-  let gateTimers = [];
-
-  function createGateAudio() {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const master = ctx.createGain();
-    master.gain.value = 0;
-    master.connect(ctx.destination);
-
-    const noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    const noiseData = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < noiseData.length; i++) noiseData[i] = Math.random() * 2 - 1;
-
-    const noise = ctx.createBufferSource();
-    noise.buffer = noiseBuffer;
-    noise.loop = true;
-    const noiseFilter = ctx.createBiquadFilter();
-    noiseFilter.type = 'lowpass';
-    noiseFilter.frequency.value = 820;
-    const noiseGain = ctx.createGain();
-    noiseGain.gain.value = 0.025;
-    noise.connect(noiseFilter).connect(noiseGain).connect(master);
-    noise.start();
-
-    [55, 55.6, 110.2].forEach((freq, index) => {
-      const osc = ctx.createOscillator();
-      const oscGain = ctx.createGain();
-      osc.type = index === 2 ? 'triangle' : 'sine';
-      osc.frequency.value = freq;
-      oscGain.gain.value = index === 2 ? 0.018 : 0.05;
-      osc.connect(oscGain).connect(master);
-      osc.start();
-    });
-
-    gateAudio = { ctx, master, noiseBuffer };
-  }
-
-  function clearGateTimers() {
-    gateTimers.forEach((timer) => clearInterval(timer));
-    gateTimers = [];
-  }
-
-  function gateThump(level) {
-    if (!gateAudio) return;
-    const ctx = gateAudio.ctx;
-    const t = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(70 - level * 4, t);
-    osc.frequency.exponentialRampToValueAtTime(38, t + 0.18);
-    gain.gain.setValueAtTime(0.15 + level * 0.03, t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-    osc.connect(gain).connect(gateAudio.master);
-    osc.start(t);
-    osc.stop(t + 0.24);
-  }
-
-  function gateClick() {
-    if (!gateAudio) return;
-    const ctx = gateAudio.ctx;
-    const t = ctx.currentTime;
-    const src = ctx.createBufferSource();
-    src.buffer = gateAudio.noiseBuffer;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'highpass';
-    filter.frequency.value = 2200;
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.045, t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-    src.connect(filter).connect(gain).connect(gateAudio.master);
-    src.start(t);
-    src.stop(t + 0.07);
-  }
-
-  function gateArp(index, level) {
-    if (!gateAudio) return;
-    const notes = [220, 261.6, 311.1, 349.2];
-    const ctx = gateAudio.ctx;
-    const t = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'square';
-    osc.frequency.value = notes[index % notes.length] * (level >= 4 ? 1.12 : 1);
-    gain.gain.setValueAtTime(0.032, t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-    osc.connect(gain).connect(gateAudio.master);
-    osc.start(t);
-    osc.stop(t + 0.13);
-  }
 
   function setGateLevel(level) {
     gateLevel = level;
-    clearGateTimers();
-    if (!gateAudio) return;
-    if (level >= 1) {
-      const beat = level === 1 ? 1150 : level === 2 ? 720 : level === 3 ? 500 : 340;
-      gateTimers.push(setInterval(() => gateThump(level), beat));
-    }
-    if (level >= 2) gateTimers.push(setInterval(gateClick, level === 2 ? 360 : 240));
-    if (level >= 3) {
-      let noteIndex = 0;
-      gateTimers.push(setInterval(() => gateArp(noteIndex++, level), 260));
-    }
+    if (!gatePlayer) return;
+    gatePlayer.playbackRate = Math.min(1 + level * 0.03, 1.12);
+    gatePlayer.volume = Math.min(0.72 + level * 0.08, 1);
   }
 
   function startGateAudio() {
-    if (!gateAudio) createGateAudio();
-    if (gateAudio.ctx.state === 'suspended') gateAudio.ctx.resume();
-    gateAudio.master.gain.cancelScheduledValues(gateAudio.ctx.currentTime);
-    gateAudio.master.gain.setTargetAtTime(0.55, gateAudio.ctx.currentTime, 0.4);
-    if (gateLevel === 0) setGateLevel(0);
+    if (!gatePlayer) return;
+    gatePlayer.volume = Math.min(0.72 + gateLevel * 0.08, 1);
+    gatePlayer.play().catch(() => {});
   }
 
   function stopGateAudio() {
-    clearGateTimers();
-    if (!gateAudio) return;
-    gateAudio.master.gain.setTargetAtTime(0, gateAudio.ctx.currentTime, 0.15);
+    if (!gatePlayer) return;
+    gatePlayer.pause();
   }
 
   function buildLockoutPattern() {
