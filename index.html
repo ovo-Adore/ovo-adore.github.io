@@ -208,6 +208,26 @@
 
   footer { position:relative; height:260px; }
 
+  /* 匿名留言板 */
+  .guestbook { position:relative; z-index:2; margin:18px auto 54px; padding:28px 24px; border:1px solid var(--line); border-radius:24px; background:rgba(255,255,255,.05); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .guestbook-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:18px; }
+  .guestbook-title { font-family:"Noto Serif SC",serif; font-size:22px; letter-spacing:.18em; color:var(--ink); }
+  .guestbook-count { font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--dim); }
+  .guestbook-form { display:grid; gap:12px; }
+  .guestbook textarea { width:100%; min-height:96px; resize:vertical; padding:16px 18px; border:1px solid rgba(255,255,255,.18); border-radius:18px; background:rgba(0,0,0,.22); color:var(--ink); font-family:"Noto Sans SC",sans-serif; font-size:15px; line-height:1.7; outline:none; user-select:text; -webkit-user-select:text; }
+  .guestbook textarea:focus { border-color:rgba(184,50,60,.55); }
+  .guestbook-submit { justify-self:start; height:42px; padding:0 26px; border:1px solid rgba(184,50,60,.4); border-radius:14px; background:#b8323c; color:#fff; letter-spacing:.16em; cursor:pointer; }
+  .guestbook-status { min-height:16px; font-size:12px; color:var(--dim); }
+  .guestbook-list { display:grid; gap:14px; margin-top:22px; }
+  .gb-card { display:grid; grid-template-columns:44px 1fr; gap:14px; padding:16px; border:1px solid rgba(255,255,255,.1); border-radius:18px; background:rgba(255,255,255,.045); }
+  .gb-avatar { width:44px; height:44px; border-radius:50%; background:#cfcfcf; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .gb-avatar svg { width:30px; height:30px; fill:#8a8a8a; }
+  .gb-meta { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
+  .gb-name { color:#bdbdbd; font-size:13px; letter-spacing:.08em; }
+  .gb-time { color:var(--faint); font-family:"JetBrains Mono",monospace; font-size:11px; }
+  .gb-text { color:var(--ink); font-size:14px; line-height:1.72; white-space:pre-wrap; overflow-wrap:break-word; }
+  .gb-empty { color:var(--dim); font-size:13px; line-height:1.8; }
+
   @media (max-width:640px) {
     main[data-canvas-root] { padding:20px 18px 50px; }
     .hero { min-height:450px; }
@@ -265,6 +285,8 @@
     .vital { width:88%; gap:44px; }
     .vital-clock { font-size:44px; padding:18px 26px; border-radius:24px; }
     .closing .ni { font-size:160px; }
+    .guestbook { padding:20px 16px; border-radius:20px; }
+    .guestbook textarea { min-height:84px; }
   }
 </style>
 </head>
@@ -407,6 +429,19 @@
         <circle class="ecg-peak second" cx="408" cy="14" r="4.5"/>
       </svg>
     </div>
+  </section>
+
+  <section class="guestbook reveal" id="guestbook" aria-label="留言板">
+    <div class="guestbook-head">
+      <div class="guestbook-title">留言</div>
+      <div class="guestbook-count" id="gbCount">0</div>
+    </div>
+    <form class="guestbook-form" id="gbForm">
+      <textarea id="gbText" maxlength="500" placeholder="不必留名，说点什么" aria-label="留言内容"></textarea>
+      <button class="guestbook-submit" type="submit">留下</button>
+      <div class="guestbook-status" id="gbStatus" aria-live="polite"></div>
+    </form>
+    <div class="guestbook-list" id="gbList"></div>
   </section>
 
   <footer>
@@ -624,7 +659,7 @@
   document.addEventListener('contextmenu', (e) => e.preventDefault());
   document.addEventListener('dragstart', (e) => e.preventDefault());
   document.addEventListener('selectstart', (e) => {
-    if (!e.target.closest('.auth-input')) e.preventDefault();
+    if (!e.target.closest('.auth-input, .guestbook textarea')) e.preventDefault();
   });
   document.addEventListener('copy', (e) => e.preventDefault());
   document.addEventListener('cut', (e) => e.preventDefault());
@@ -640,6 +675,142 @@
   }
   document.addEventListener('keydown', antiKeyGuard);
   document.addEventListener('keyup', antiKeyGuard);
+</script>
+
+<script>
+  const GB_NS = 'ovo-adore-guesthouse-742';
+  const GB_API = 'https://mantledb.sh/v2';
+  const gbForm = document.getElementById('gbForm');
+  const gbText = document.getElementById('gbText');
+  const gbList = document.getElementById('gbList');
+  const gbStatus = document.getElementById('gbStatus');
+  const gbCount = document.getElementById('gbCount');
+  let gbComments = [];
+
+  function gbAvatar() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M12 12.2a3.7 3.7 0 1 0-3.7-3.7A3.7 3.7 0 0 0 12 12.2Zm0 1.8c-3.3 0-7.3 1.6-7.3 4.1v1.4h14.6v-1.4C19.3 15.6 15.3 14 12 14Z');
+    svg.appendChild(path);
+    const avatar = document.createElement('span');
+    avatar.className = 'gb-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.appendChild(svg);
+    return avatar;
+  }
+
+  function gbTime(ts) {
+    if (!ts) return '';
+    const d = new Date(ts);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function gbRender() {
+    gbList.textContent = '';
+    gbCount.textContent = String(gbComments.length);
+
+    if (!gbComments.length) {
+      const empty = document.createElement('div');
+      empty.className = 'gb-empty';
+      empty.textContent = '这里还没有声音。';
+      gbList.appendChild(empty);
+      return;
+    }
+
+    gbComments.forEach((item) => {
+      const card = document.createElement('article');
+      card.className = 'gb-card';
+
+      card.appendChild(gbAvatar());
+
+      const body = document.createElement('div');
+      const meta = document.createElement('div');
+      meta.className = 'gb-meta';
+      const name = document.createElement('span');
+      name.className = 'gb-name';
+      name.textContent = '用户';
+      const time = document.createElement('span');
+      time.className = 'gb-time';
+      time.textContent = gbTime(item.createdAt);
+      meta.appendChild(name);
+      meta.appendChild(time);
+
+      const text = document.createElement('div');
+      text.className = 'gb-text';
+      text.textContent = item.text;
+
+      body.appendChild(meta);
+      body.appendChild(text);
+      card.appendChild(body);
+      gbList.appendChild(card);
+    });
+  }
+
+  async function gbLoad() {
+    gbStatus.textContent = '正在读取留言...';
+    const listRes = await fetch(`${GB_API}/list/${GB_NS}`, { credentials: 'omit' });
+    if (!listRes.ok && listRes.status !== 404) throw new Error('list failed');
+    const list = listRes.ok ? await listRes.json() : { entries: [] };
+    const paths = (list.entries || [])
+      .map((entry) => entry.path)
+      .filter((path) => typeof path === 'string' && path.startsWith('messages/'));
+
+    const items = await Promise.all(paths.map(async (path) => {
+      try {
+        const res = await fetch(`${GB_API}/${GB_NS}/${path}`, { credentials: 'omit' });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const text = String(data.text || '').trim();
+        if (!text) return null;
+        return { text, createdAt: Number(data.createdAt || 0) };
+      } catch {
+        return null;
+      }
+    }));
+
+    gbComments = items.filter(Boolean).sort((a, b) => b.createdAt - a.createdAt);
+    gbRender();
+    gbStatus.textContent = '';
+  }
+
+  async function gbSubmit(event) {
+    event.preventDefault();
+    const text = gbText.value.trim();
+    if (!text) {
+      gbStatus.textContent = '先写点什么。';
+      return;
+    }
+    if (text.length > 500) {
+      gbStatus.textContent = '太长了，收一点。';
+      return;
+    }
+
+    try {
+      gbStatus.textContent = '正在留下...';
+      const stamp = Date.now().toString(36);
+      const random = (crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10));
+      const id = `${stamp}-${random}`;
+      const res = await fetch(`${GB_API}/${GB_NS}/messages/${id}`, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, createdAt: Date.now() })
+      });
+      if (!res.ok) throw new Error('post failed');
+      gbText.value = '';
+      gbStatus.textContent = '已留下。';
+      await gbLoad();
+    } catch {
+      gbStatus.textContent = '没送出去，稍后再试。';
+    }
+  }
+
+  gbForm.addEventListener('submit', gbSubmit);
+  gbLoad().catch(() => {
+    gbStatus.textContent = '留言暂时读不到。';
+  });
 </script>
 
 <script>
