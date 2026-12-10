@@ -185,30 +185,14 @@
   .ecg-path { fill:none; stroke:#b8323c; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:.86; stroke-dasharray:100; stroke-dashoffset:100; filter:drop-shadow(0 0 6px rgba(184,50,60,.28)); animation:ecg-scan 2.8s ease-in-out infinite; }
   .ecg-peak { fill:#b8323c; opacity:.2; transform-box:fill-box; transform-origin:center; animation:peak-flash 2.8s ease-in-out infinite; }
   .ecg-peak.second { animation-delay:1.35s; }
-  .love-float { position:absolute; z-index:1; pointer-events:none; font-family:"Noto Serif SC","Cormorant Garamond",serif; font-size:60px; font-weight:300; white-space:nowrap; color:#b8323c; opacity:0; text-shadow:0 0 24px rgba(184,50,60,.18); animation:love-rise var(--dur) ease-out var(--delay) infinite; }
-  .love-float.hate-float { color:#8c454c; text-shadow:0 0 20px rgba(140,69,76,.16); }
   @keyframes vital-breathe { 0%,100% { opacity:.52; } 12% { opacity:.92; } 24% { opacity:.62; } }
   @keyframes ecg-scan { 0% { stroke-dashoffset:100; opacity:.24; } 16% { opacity:.86; } 58% { stroke-dashoffset:0; opacity:.86; } 78% { opacity:.34; } 100% { stroke-dashoffset:-100; opacity:.24; } }
   @keyframes peak-flash { 0%,55%,100% { opacity:.18; transform:scale(.72); } 18%,28% { opacity:1; transform:scale(1.35); } }
-  @keyframes love-rise { 0%,52% { opacity:0; transform:translate(var(--dx,0px),var(--dy,20px)) scale(.92); color:var(--c,#b8323c); } 64% { opacity:.92; } 82% { color:var(--fade,#d97a82); opacity:.42; } 100% { opacity:0; transform:translate(calc(var(--dx,0px) * -1),calc(var(--dy,-24px) * -1)) scale(1.04); color:rgba(184,50,60,.1); } }
-
   body.locked main { visibility:hidden; }
   .auth-gate { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(7,7,9,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); overflow:hidden; }
   .auth-gate.hidden { display:none; }
   .auth-gate.shake { animation:auth-screen-shake .42s ease; }
-  .auth-joke { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
-  .joke-track { position:absolute; left:0; top:0; width:100%; height:200%; animation:joke-rise 18s linear infinite; }
-  .joke-block { position:relative; height:50%; display:grid; gap:10px; padding:14px; }
-  .joke-block + .joke-block { position:absolute; top:50%; left:0; width:100%; height:50%; }
-  .joke-card { display:flex; align-items:center; justify-content:center; min-height:0; border:1px solid rgba(184,50,60,.55); border-radius:var(--joke-radius,16px); background:rgba(10,8,9,.86); box-shadow:0 10px 28px rgba(0,0,0,.35); padding:var(--joke-pad,10px 12px); color:#b8323c; font-family:"Noto Serif SC",serif; font-size:var(--joke-font,15px); line-height:1.4; white-space:nowrap; text-align:center; }
-  .auth-dialog { position:fixed; inset:0; z-index:102; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.88); }
-  .auth-dialog[hidden] { display:none; }
-  .dialog-card { width:min(420px,100%); padding:34px 28px; border:1px solid rgba(184,50,60,.35); border-radius:24px; background:rgba(10,8,9,.92); box-shadow:0 24px 60px rgba(0,0,0,.5); text-align:center; }
-  .dialog-message { font-family:"Noto Serif SC",serif; color:#b8323c; font-size:30px; line-height:1.5; letter-spacing:.04em; }
-  .dialog-options { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:26px; }
-  .dialog-btn { min-width:130px; height:42px; padding:0 18px; border:1px solid rgba(255,255,255,.22); border-radius:14px; background:#b8323c; color:#fff; letter-spacing:.12em; cursor:pointer; }
   .auth-card { position:relative; z-index:1; width:min(360px,100%); padding:34px 28px; border:1px solid rgba(255,255,255,.18); border-radius:28px; background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(184,50,60,.08)); box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16); text-align:center; }
-  .auth-card.hide-stage { display:none; }
   .auth-title { font-family:"Noto Serif SC",serif; font-size:28px; letter-spacing:.18em; margin-bottom:8px; color:var(--ink); }
   .auth-sub { font-size:12px; color:var(--dim); letter-spacing:.08em; margin-bottom:24px; }
   .auth-input { width:100%; height:46px; padding:0 16px; border:1px solid rgba(255,255,255,.22); border-radius:16px; background:rgba(255,255,255,.06); color:var(--ink); font-family:"JetBrains Mono",monospace; font-size:16px; outline:none; }
@@ -220,13 +204,7 @@
   .anti-card { width:min(420px,100%); padding:34px 28px; border:1px solid rgba(184,50,60,.35); border-radius:24px; background:rgba(10,8,9,.92); text-align:center; }
   .anti-message { font-family:"Noto Serif SC",serif; color:#b8323c; font-size:26px; line-height:1.5; letter-spacing:.04em; }
   .anti-btn { margin-top:24px; min-width:130px; height:42px; border:1px solid rgba(255,255,255,.22); border-radius:14px; background:#b8323c; color:#fff; letter-spacing:.12em; cursor:pointer; }
-  .auth-lockout { position:fixed; inset:0; z-index:101; display:none; overflow:hidden; background:#000; }
-  .auth-lockout.active { display:block; }
-  .lockout-track { position:absolute; left:-25%; top:0; width:150%; transform:rotate(-8deg); animation:lockout-rise 18s linear infinite; }
-  .lockout-row { white-space:nowrap; font-family:"Noto Serif SC",serif; font-weight:700; color:#b8323c; font-size:clamp(44px,7vw,82px); line-height:1.25; letter-spacing:.08em; }
   @keyframes auth-screen-shake { 0%,100% { transform:translate(0,0); } 20% { transform:translate(-12px,4px); } 40% { transform:translate(10px,-5px); } 60% { transform:translate(-8px,-3px); } 80% { transform:translate(6px,3px); } }
-  @keyframes joke-rise { from { transform:translateY(0); } to { transform:translateY(-50%); } }
-  @keyframes lockout-rise { from { transform:translateY(0) rotate(-8deg); } to { transform:translateY(-50%) rotate(-8deg); } }
 
   footer { position:relative; height:260px; }
 
@@ -286,16 +264,12 @@
     .vital-stage { min-height:460px; margin:10px 0 30px; }
     .vital { width:88%; gap:44px; }
     .vital-clock { font-size:44px; padding:18px 26px; border-radius:24px; }
-    .love-float { font-size:40px; }
     .closing .ni { font-size:160px; }
-    .joke-block { gap:8px; padding:10px; }
-    .dialog-message { font-size:20px; }
   }
 </style>
 </head>
 <body class="locked">
 <div class="auth-gate" id="authGate">
-  <div class="auth-joke" id="authJoke" aria-hidden="true"></div>
   <form class="auth-card" id="authForm">
     <div class="auth-title">Only</div>
     <div class="auth-sub">enter the password</div>
@@ -304,10 +278,6 @@
     <div class="auth-error" id="authError" aria-live="polite"></div>
   </form>
 </div>
-<div class="auth-lockout" id="authLockout" aria-hidden="true">
-  <div class="lockout-track" id="lockoutTrack"></div>
-</div>
-<div class="auth-dialog" id="authDialog" hidden></div>
 <div class="anti-overlay" id="antiScreenshot" hidden>
   <div class="anti-card">
     <div class="anti-message">哎呀....我没有允许你这么做</div>
@@ -450,89 +420,14 @@
   const authForm = document.getElementById('authForm');
   const authInput = document.getElementById('authInput');
   const authError = document.getElementById('authError');
-  const authJoke = document.getElementById('authJoke');
-  const authDialog = document.getElementById('authDialog');
-  const authLockout = document.getElementById('authLockout');
-  const lockoutTrack = document.getElementById('lockoutTrack');
   const musicPlayer = document.getElementById('musicPlayer');
+  const authToken = 'only_gate_unlocked';
+  const expectedPassword = '......';
+
   if (musicPlayer) {
     musicPlayer.removeAttribute('controls');
     musicPlayer.addEventListener('contextmenu', (e) => e.preventDefault());
     musicPlayer.addEventListener('dragstart', (e) => e.preventDefault());
-  }
-  const authToken = 'only_gate_unlocked';
-  const lockoutToken = 'only_gate_locked_out';
-  const expectedPassword = '......';
-  const lockoutPhrase = [25105, 24680, 20320].map((code) => String.fromCharCode(code)).join('');
-  const jokeMessage = 'Are u kidding me？';
-  let wrongAttempts = 0;
-  let finalChance = false;
-  let farewellStep = 0;
-
-  function buildLockoutPattern() {
-    const row = lockoutPhrase + ' ';
-    let rows = '';
-    for (let i = 0; i < 16; i++) rows += `<div class="lockout-row">${row.repeat(14)}</div>`;
-    lockoutTrack.innerHTML = `<div class="lockout-block">${rows}</div><div class="lockout-block">${rows}</div>`;
-  }
-
-  function hideDialog() {
-    authDialog.hidden = true;
-    authDialog.innerHTML = '';
-  }
-
-  function showDialog(message, buttons = []) {
-    authDialog.innerHTML = '';
-    const card = document.createElement('div');
-    card.className = 'dialog-card';
-    const msg = document.createElement('div');
-    msg.className = 'dialog-message';
-    msg.textContent = message;
-    card.appendChild(msg);
-
-    const options = document.createElement('div');
-    options.className = 'dialog-options';
-    buttons.forEach((button) => {
-      const btn = document.createElement('button');
-      btn.className = 'dialog-btn';
-      btn.type = 'button';
-      btn.textContent = button.label;
-      btn.addEventListener('click', button.action);
-      options.appendChild(btn);
-    });
-    card.appendChild(options);
-    authDialog.appendChild(card);
-    authDialog.hidden = false;
-  }
-
-  function renderJoke(stage) {
-    const mobile = window.innerWidth < 640;
-    const rows = mobile ? 12 : 14;
-    const stages = mobile ? [
-      { cols:2, font:15, gap:10, pad:'10px 12px', radius:16 },
-      { cols:2, font:14, gap:8, pad:'8px 10px', radius:14 },
-      { cols:2, font:12, gap:7, pad:'7px 9px', radius:13 },
-      { cols:3, font:11, gap:6, pad:'6px 8px', radius:12 }
-    ] : [
-      { cols:3, font:18, gap:14, pad:'16px 18px', radius:18 },
-      { cols:4, font:15, gap:10, pad:'12px 14px', radius:16 },
-      { cols:5, font:13, gap:8, pad:'10px 12px', radius:14 },
-      { cols:6, font:11, gap:6, pad:'8px 10px', radius:12 }
-    ];
-    const s = stages[Math.max(0, Math.min(stage, stages.length - 1))];
-    let cards = '';
-    for (let i = 0; i < s.cols * rows; i++) cards += `<div class="joke-card">${jokeMessage}</div>`;
-    const block = `<div class="joke-block" style="grid-template-columns:repeat(${s.cols},1fr);grid-template-rows:repeat(${rows},1fr);gap:${s.gap}px;padding:${s.pad};--joke-font:${s.font}px;--joke-pad:${s.pad};--joke-radius:${s.radius}px">${cards}</div>`;
-    authJoke.innerHTML = `<div class="joke-track">${block}${block}</div>`;
-  }
-
-  function showLockout() {
-    sessionStorage.setItem(lockoutToken, '1');
-    authJoke.innerHTML = '';
-    hideDialog();
-    authGate.classList.add('hidden');
-    authLockout.classList.add('active');
-    document.body.classList.add('locked');
   }
 
   function tryAutoplayMusic() {
@@ -547,97 +442,28 @@
 
   function unlockSite() {
     sessionStorage.setItem(authToken, '1');
-    finalChance = false;
-    farewellStep = 0;
-    wrongAttempts = 0;
     authGate.classList.add('hidden');
-    authLockout.classList.remove('active');
     document.body.classList.remove('locked');
     tryAutoplayMusic();
     window.addEventListener('pointerdown', resumeMainMusicOnGesture);
     window.addEventListener('keydown', resumeMainMusicOnGesture);
   }
 
-  function resetAttemptStage() {
-    wrongAttempts = 0;
-    finalChance = false;
-    farewellStep = 0;
-    authJoke.innerHTML = '';
-    hideDialog();
-    authError.textContent = '';
-    authInput.value = '';
-    authGate.classList.remove('hidden');
-    authLockout.classList.remove('active');
-    document.body.classList.add('locked');
-  }
-
-  function enterFinalChance() {
-    resetAttemptStage();
-    finalChance = true;
-    showDialog('好吧，最后一次机会...', [{ label:'继续', action:hideDialog }]);
-  }
-
-  function showFarewellApologies() {
-    showDialog('滚出去', [
-      { label:'A. 对不起', action:showLockout },
-      { label:'B. 对不起', action:showLockout },
-      { label:'C. 对不起', action:showLockout }
-    ]);
-  }
-
-  function askFate() {
-    resetAttemptStage();
-    showDialog('你想知道什么...？', [
-      { label:'A. 关于妳', action:enterFinalChance },
-      { label:'B. 关于我', action:enterFinalChance }
-    ]);
-  }
-
   function resetLocalGate() {
-    sessionStorage.removeItem(lockoutToken);
     sessionStorage.removeItem(authToken);
-    wrongAttempts = 0;
-    finalChance = false;
-    farewellStep = 0;
     const cleanUrl = new URL(location.href);
     cleanUrl.searchParams.delete('reset-lock');
     history.replaceState(null, '', cleanUrl.toString());
   }
 
   if (new URLSearchParams(location.search).has('reset-lock')) resetLocalGate();
-
-  buildLockoutPattern();
-
-  if (sessionStorage.getItem(lockoutToken) === '1') {
-    showLockout();
-  } else if (sessionStorage.getItem(authToken) === '1') {
-    unlockSite();
-  }
+  if (sessionStorage.getItem(authToken) === '1') unlockSite();
 
   authForm.addEventListener('submit', (event) => {
     event.preventDefault();
     if (authInput.value.trim() === expectedPassword) {
       unlockSite();
       return;
-    }
-
-    if (finalChance) {
-      if (farewellStep === 0) {
-        farewellStep = 1;
-        showDialog('……', [{ label:'继续', action:showFarewellApologies }]);
-      } else {
-        showLockout();
-      }
-      return;
-    }
-
-    wrongAttempts += 1;
-    if (wrongAttempts === 1) {
-      showDialog(jokeMessage, [{ label:'…', action:() => { hideDialog(); renderJoke(0); } }]);
-    } else if (wrongAttempts <= 4) {
-      renderJoke(wrongAttempts - 1);
-    } else {
-      askFate();
     }
 
     authError.textContent = '密码不对';
@@ -788,47 +614,6 @@
   updateVitalClock();
   window.setInterval(updateVitalClock, 1000);
 
-  const loveStage = document.querySelector('.vital-stage');
-  if (loveStage) {
-    const phrases = [
-      { text: 'I love you', kind: 'love' },
-      { text: 'I adore you', kind: 'love' },
-      { text: 'I hate you', kind: 'hate' },
-      { text: 'I despise you', kind: 'hate' },
-      { text: 'I loathe you', kind: 'hate' },
-      { text: 'Te odio', kind: 'hate' },
-      { text: 'Te detesto', kind: 'hate' },
-      { text: 'Je te hais', kind: 'hate' },
-      { text: 'Je te deteste', kind: 'hate' },
-      { text: 'Ich hasse dich', kind: 'hate' },
-      { text: 'Ich verachte dich', kind: 'hate' },
-      { text: 'Ti odio', kind: 'hate' },
-      { text: 'Ti detesto', kind: 'hate' },
-      { text: 'Mi malamas vin', kind: 'hate' },
-      { text: 'Eu te detesto', kind: 'hate' },
-      { text: 'Ik haat je', kind: 'hate' },
-      { text: 'Ik verafschuw je', kind: 'hate' },
-      { text: 'Vihaan sinut', kind: 'hate' },
-      { text: 'Jeg hader dig', kind: 'hate' },
-      { text: 'Jeg hater deg', kind: 'hate' }
-    ];
-
-    phrases.forEach((phrase, i) => {
-      const love = document.createElement('span');
-      love.className = `love-float${phrase.kind === 'hate' ? ' hate-float' : ''}`;
-      love.textContent = phrase.text;
-      const leftBands = [[1, 26], [16, 42], [38, 60], [56, 88]];
-      const band = leftBands[i % leftBands.length];
-      const lowerHalf = i % 5 >= 2;
-      love.style.left = `${band[0] + Math.random() * (band[1] - band[0])}%`;
-      love.style.top = lowerHalf ? `${46 + Math.random() * 46}%` : `${8 + Math.random() * 38}%`;
-      love.style.setProperty('--dx', `${-32 + Math.random() * 64}px`);
-      love.style.setProperty('--dy', `${14 + Math.random() * 24}px`);
-      love.style.setProperty('--dur', '8s');
-      love.style.setProperty('--delay', `${i * 0.4}s`);
-      loveStage.appendChild(love);
-    });
-  }
 </script>
 
 <script>
